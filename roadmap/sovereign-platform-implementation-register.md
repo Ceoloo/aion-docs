@@ -1,0 +1,43 @@
+# Sovereign platform implementation register — 2026-12-23
+
+Status: implementation candidates in review; no production authorization or completed migration. The founder requested implementation of the consolidation proposals. This is not a release approval. See [master architecture](../architecture/agent-platform-consolidation.md) and [ecosystem extension](../architecture/sovereign-ecosystem-extension.md).
+
+## Implemented increments and review references
+
+| Review | Increment | Evidence state |
+|---|---|---|
+| [Agent OS #1](https://github.com/Ceoloo/AION-Agent-OS/pull/1) | Synthetic loopback UHP fixture, durable idempotency, tests and CI | [CI passed at a6caa0a](https://github.com/Ceoloo/AION-Agent-OS/actions/runs/51453121197); not real agent execution |
+| [Core #39](https://github.com/Ceoloo/aion-core/pull/39) | Ambiguous harness result requires explicit reconciliation, no generic retry; tests | Candidate, not promoted to consumers |
+| [Runtime #77](https://github.com/Ceoloo/aion-runtime/pull/77) | Reject exhausted budget, handle unknown response/5xx as uncertain, sanitize transport errors, rebuild stale vendor dependencies; pinned fixture integration test | Candidate, exact-head CI required |
+| [Action Engine #8](https://github.com/Ceoloo/aion-action-engine/pull/8) | Tenant/correlation-bound read-only shadow projection, no action completion from execution alone | Candidate, not wired to live queue |
+| [Data #31](https://github.com/Ceoloo/aion-data/pull/31) | Identity trust-root regression tests | Candidate; disposable PostgreSQL proof required |
+| [Infra #27](https://github.com/Ceoloo/aion-infra/pull/27) | Offline staging evidence shape validation with tests | Candidate; not an evidence authenticity verifier |
+| Access-controlled reviews | Private node and product integration evidence | Keep internal details out of public docs |
+
+## Blocking findings
+
+1. Runtime already uses ADR-011 HarnessExecutionProvider / UHP. Reuse the existing interface; do not implement a competing gateway. Current synthetic proof is transport compatibility only; production grants and policy remain unverified.
+2. Contract lock drift observed on main: Runtime and Data default Core pin = 7eca6a208224fda0de00e8549ba73d3542b2f2bb; Products default Core pin = 52ecf40b860ec9e32fe62c3fc8a8252c5ad17157. Runtime defaults Data = 66f7f9cc5c9ad544073a789342d6fe8b32947582, Sentinel = b2ff8d26e0a0c2ed3265bb72440f346fc15d80b7. Existing lock is historical/proposed, not reconciled. Do not promote new Core candidate by changing one pin. Inventory reachable refs, update matching Data/Runtime/Products pins and lock atomically in review, run full compatibility and disposable migration proof; capture exact digests. No pin bump is made by this register.
+3. Sentinel main README is not a production implementation; existing [bootstrap PR #1](https://github.com/Ceoloo/AION-SENTINEL/pull/1) and [Runtime #75](https://github.com/Ceoloo/aion-runtime/pull/75) / [#74](https://github.com/Ceoloo/aion-runtime/pull/74) contain overlapping identity/staging work. [Data #29](https://github.com/Ceoloo/aion-data/pull/29) proposes separate audit migration. Review those rather than create duplicate identity or schema implementations. No activation or merge yet.
+4. Existing revenue verification (GE-001) and [Products #45](https://github.com/Ceoloo/aion-products/pull/45) remain independent critical path. No production access or deployment override.
+
+## Implementation backlog and gates
+
+| Gate | Owner(s) | Required next evidence |
+|---|---|---|
+| P0-A | Docs/Core/Data/Runtime/Products | Ratified repo boundaries; reviewed single pin lock; all consumer builds and tests |
+| P0-B | Runtime/Infra/Products | Existing revenue proof, serving release identity, approval isolation and authorized maintainer rollout |
+| P0-C | Core/Runtime/Agent OS | Exact-head fixture compatibility, canonical policy deny/pending never dispatch, scoped grant/expiry/revocation contract, no duplicate dispatch, restart recovery |
+| P0-D | Agent OS/Compute | Read-only observation transport, verified local resource admission and fenced leases on authorized node; hardware safety; no remote dispatch |
+| P0-E | Sentinel/Data/Runtime/Security | Existing identity PR review, wrong issuer/audience/tenant, revoked mapping, no fallback, local identity recovery |
+| P1-A | Action Engine/Workspace/Desks | Shadow-only correlation on authenticated BFF, durable action-to-run mapping, reconcile uncertain outcomes, tenant-scoped read views |
+| P1-B | Infra | Private staging profile, immutable artifact and rollback digests, independent evidence authenticity review, restore drill |
+| P1-C | Forge | Isolated development job, artifact/test evidence, human-reviewed change, no self-deploy |
+| P2 | Intelligence and domain products | Model/asset/data inventory; local inference pilot and evidence, capability reuse, product-specific acceptance; ownership ADR before moving overlapping apps |
+| P3 | Fleet/assurance | Second authorized node, stale lease/network partition tests, sanitized failure evaluation and controlled improvement |
+
+Product/satellite proposals are still architecture review artifacts until their mission, source inventory, ownership, access policy, tests and dependencies are satisfied. Preserve legacy retirement decisions. No automated merge, production deploy, external provider mutation, or hardware execution is allowed by this register.
+
+## Verification discipline
+
+CI results are valid only for their exact commit; synthetic fixtures must be labeled and never count as real business outcomes. Record reviewer, commit, immutable image digest, environment, test results and rollback/reconciliation evidence. Existing production environment authorization remains a separate requirement.
