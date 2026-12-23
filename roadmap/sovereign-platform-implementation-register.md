@@ -41,3 +41,13 @@ Product/satellite proposals are still architecture review artifacts until their 
 ## Verification discipline
 
 CI results are valid only for their exact commit; synthetic fixtures must be labeled and never count as real business outcomes. Record reviewer, commit, immutable image digest, environment, test results and rollback/reconciliation evidence. Existing production environment authorization remains a separate requirement.
+
+## CI observation at end of implementation pass
+
+- Agent OS a6caa0a: [passed](https://github.com/Ceoloo/AION-Agent-OS/actions/runs/51453121197).
+- Data 9d290eb: [passed](https://github.com/Ceoloo/aion-data/actions/runs/51453785690).
+- Infra d92d9ed: [evidence checker passed](https://github.com/Ceoloo/aion-infra/actions/runs/51454019323) and [validate passed](https://github.com/Ceoloo/aion-infra/actions/runs/51454019110).
+- Core: [initial CI failed lint](https://github.com/Ceoloo/aion-core/actions/runs/51453442642) due to an unused catch binding, corrected in d609d96; [replacement CI in progress](https://github.com/Ceoloo/aion-core/actions/runs/51454225617). Install output also reported dependency audit findings; triage runtime/development reachability and compatible remediation before promotion. No force-upgrade.
+- Runtime c2f1e42: [CI in progress](https://github.com/Ceoloo/aion-runtime/actions/runs/51454229114); transport compatibility not yet verified.
+- Action Engine 360cb0d: dedicated shadow test workflow added; result not observed yet.
+- Private implementation test results retained within access-controlled reviews, not copied here.
