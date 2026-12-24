@@ -10,7 +10,7 @@ Status: implementation candidates in review; no production authorization or comp
 | [Core #39](https://github.com/Ceoloo/aion-core/pull/39) | Ambiguous harness result requires explicit reconciliation, no generic retry; tests | Candidate, not promoted to consumers |
 | [Runtime #77](https://github.com/Ceoloo/aion-runtime/pull/77) | Reject exhausted budget, handle unknown response/5xx as uncertain, sanitize transport errors, rebuild stale vendor dependencies; pinned fixture integration test | Candidate, exact-head CI required |
 | [Action Engine #8](https://github.com/Ceoloo/aion-action-engine/pull/8) | Tenant/correlation-bound read-only shadow projection, no action completion from execution alone | Candidate, not wired to live queue |
-| [Data #31](https://github.com/Ceoloo/aion-data/pull/31) | Identity trust-root regression tests | Candidate; disposable PostgreSQL proof required |
+| [Data #31](https://github.com/Ceoloo/aion-data/pull/31) | Identity trust-root regression tests; UIF-001 immutable external reference mapping | [Exact-head PostgreSQL CI passed](https://github.com/Ceoloo/aion-data/actions/runs/51572419137); unmerged, not deployed |
 | [Infra #27](https://github.com/Ceoloo/aion-infra/pull/27) | Offline staging evidence shape validation with tests | Candidate; not an evidence authenticity verifier |
 | Access-controlled reviews | Private node and product integration evidence | Keep internal details out of public docs |
 
@@ -51,3 +51,11 @@ CI results are valid only for their exact commit; synthetic fixtures must be lab
 - Runtime c2f1e42: [CI in progress](https://github.com/Ceoloo/aion-runtime/actions/runs/51454229114); transport compatibility not yet verified.
 - Action Engine 360cb0d: dedicated shadow test workflow added; result not observed yet.
 - Private implementation test results retained within access-controlled reviews, not copied here.
+
+## UIF-001 — Interoperability foundation (2026-12-24)
+
+- Data [5a5d6522](https://github.com/Ceoloo/aion-data/commit/5a5d6522aad471fa8a2461d1240d84d6f9ef8a3b) adds tenant-scoped immutable external references to canonical run/execution pairs in PostgreSQL (Paperclip, Forge, Herdr, Action Engine and Agent OS). Exact-head [CI passed](https://github.com/Ceoloo/aion-data/actions/runs/51572419137), including lint, typecheck, ephemeral migration, real PostgreSQL tests and build. This is link durability, not a complete operational execution or provider integration.
+- The Data API supports bind-once, exact replay and reverse lookup; composite FK and forced RLS reject wrong scope, mixed targets and missing context. A link conveys no authority or evidence of dispatch, terminal state, outcome or cost. Canonical executions remain the source of those facts. First link is only created against an **existing** canonical execution, so this does not guarantee deduplicated dispatch or resolve the post-submit/pre-bind crash window.
+- Candidate migration 0017 reserves 0016 for existing Sentinel audit PR #29; reconcile ordering, evaluate execution-table index lock in staging, review grants and ratify ownership before pin promotion. No production migration or credentials touched.
+- Next: review pin lock; design Runtime server-only source-instance registry and scoped actor authorization; atomically retain submission correlation before dispatch or explicitly reconcile interrupted acceptance against canonical command/idempotency records. Connect a synthetic Paperclip intent and Forge/Herdr adapter through existing Core/Runtime/Compute boundaries, with durable status/evidence readback. Prove no unauthorized execution, no blind retry, restart, and safe pre-dispatch provider substitution. No live adapters, production access or automatic failover yet.
+- Tracking: [AIO-132](https://linear.app/aion-empire/issue/AIO-132), [AIO-136](https://linear.app/aion-empire/issue/AIO-136), [AIO-126](https://linear.app/aion-empire/issue/AIO-126). Keep gates open.
