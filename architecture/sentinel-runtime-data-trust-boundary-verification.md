@@ -8,6 +8,13 @@
 - **Data draft:** `aion-data/docs/sentinel-identity-bindings.md`
 - **Evidence contract:** [agent-security-evidence-contract.md](agent-security-evidence-contract.md)
 
+The standard human approval path below remains normative. The founder has
+accepted a limited alternate reviewer-staffing procedure in
+[ADR-022](../adr/ADR-022-solo-founder-governance.md) for the dedicated
+`solo-founder-synthetic-staging-v1` profile only; it is not authorization to
+instantiate that profile or to run this staging test. The earlier NOT APPROVED
+decision and all evidence/platform gates remain.
+
 This plan is the **verification gate** for the Sentinel → Runtime → Data
 identity boundary. Completing the checklist produces evidence for human
 approvers. It does **not** authorize merge, migration, staging deploy, Forge
@@ -45,8 +52,8 @@ Do not start persistent staging probes until all are true:
 | # | Precondition | Evidence |
 |---|---|---|
 | P1 | Named operator selects non-production GCP staging project, region, network boundary, cost budget, tenant fixture, window, rollback owner | Signed slot on AIO-121 |
-| P2 | Named **independent** security reviewer assigned (AIO-122); no AI auto-approval | Reviewer identity recorded |
-| P3 | Named infrastructure maintainer assigned for digest / migration / Keycloak secret handling | Maintainer identity recorded |
+| P2 | Standard: named **independent human** security reviewer assigned (AIO-122); no AI auto-approval. ADR-022 alternate only: separate Astra technical/security reviews and founder scope acceptance | Actual human reviewer identity, or separately labeled AI review records + explicit founder human acceptance for the eligible profile |
+| P3 | Named, actually authorized human infrastructure maintainer assigned for digest / migration / Keycloak secret handling; only eligible ADR-022 profile may combine with founder operator | Maintainer identity, actual permissions and protection checks recorded |
 | P4 | Infra staging auto-deploy risk understood; protected Environment / manual dispatch preferred ([aion-infra#26](https://github.com/Ceoloo/aion-infra/pull/26) or equivalent) | Policy decision recorded |
 | P5 | Disposable CI Keycloak evidence exists and is labeled **CI-only** (not staging approval) | Artifact links on AIO-121 |
 | P6 | Data #30 (raw pool tenant-scope bypass) reviewed or explicitly residual-risk accepted for staging only | Issue link + decision |
@@ -144,7 +151,7 @@ Store under operator-controlled evidence location; link from AIO-121.
 | Rollback proof | Provider flip + digest restore timestamps |
 | Residual risks | Logout semantics, Data #30, pin draft SHAs, anything deferred |
 
-## 6. Approval slots (human only)
+## 6. Standard approval slots (human only)
 
 | Slot | Role | Authorizes |
 |---|---|---|
@@ -154,9 +161,23 @@ Store under operator-controlled evidence location; link from AIO-121.
 | S4 | Operator execution auth | Run the specified staging probe payload only |
 | S5 | Final R3 operator decision | Approve/deny **this staging test** — never Forge workers or production |
 
-Missing any slot ⇒ boundary remains **NOT APPROVED**.
+Pre-run requires S1–S4; qualification requires S5 after actual evidence. Missing any slot ⇒ boundary remains **NOT APPROVED**.
 
-Operator fill-in packet (human signatures only):
+### 6.1 Dedicated solo-founder synthetic profile only
+
+The standard table is unchanged for all ordinary staging, production, customer/protected data and real provider paths. If every ADR-022 eligibility constraint is actually verified and the founder expressly selects the named profile, use this alternate review-evidence mapping for the *same* gates:
+
+| Slot / tracker | Required evidence or human decision |
+|---|---|
+| S1 / AIO-121 | Founder human target decision for dedicated synthetic project/environment, distinct identities/network/data/state/evidence storage, enforceable hard cost/resources, window/expiry, rollback/restore owner and no production reach. |
+| S2 / AIO-122 | Two independent read-only Astra technical/security review records (distinct from each other and implementing run) for exact payload, SHAs/trees/digests, threats, ACL/RLS, isolation and rollback, with exact automated evidence and resolved blockers. Record AI model/run provenance and actual founder scope/residual-risk acceptance. Not a human independent reviewer signature. |
+| S3 / AIO-123 | Founder may also be named human maintainer **only** with verified actual permission; record exact candidate/previous staging digest, migrations/rollback, reviewed profile identity, secret-manager/roles and actual Environments required protections. No existing provider protection weakened/bypassed. |
+| S4 / AIO-124 | Verified founder human AUTHORIZED RUN / DENY on exact immutable payload, target, limits, window and review evidence, with actual platform required approvals/initiator evidence. For a GitHub Actions release, verified protected-main first-attempt founder dispatch plus genuine approval-history record binding exact environment/user/state and packet/plan/run identifiers before cloud authentication. No agent approval or impersonation. |
+| S5 / AIO-124 | Founder human APPROVE/ DENY of bounded synthetic test after positive/negative/restore and rollback evidence; no release authorization. |
+
+All these slots/evidence requirements remain mandatory. AIO-121's historical NOT APPROVED decision stands; the alternate path is not filled by this policy. No real external writes or live worker/connector execution, no remote node workloads, confidential data, secrets in evidence, production cutover, cost or provider settings change. If protection requires a second person or the dedicated configuration is unverified, stop and use the standard path or obtain separate explicit founder authorization for dedicated configuration review. Missing/changed payload, unresolved blocker, limit breach, failed/uncertain evidence or expired window ⇒ stop, preserve evidence and follow only the authorized rollback/cleanup; no blind retry. Disposable CI alone is not persistent staging proof.
+
+Operator fill-in packet (actual human decisions and separately labeled review evidence):
 [../.aion/evidence/AIO-121/staging-approval-packet.md](../.aion/evidence/AIO-121/staging-approval-packet.md)
 
 ## 7. Explicit non-authorizations
@@ -166,7 +187,7 @@ Until S1–S5 are complete and recorded:
 - No production Keycloak cutover
 - No Forge v0.3 worker enablement (AIO-111 / GE-001 remain independent gates)
 - No inference that CI Keycloak green == staging interoperability
-- No bypass of staging Environment protection for convenience
+- No bypass of staging Environment protection for convenience; no weakening of existing staging or production settings under ADR-022
 
 ## 8. Mapping to Nov 9 packaging
 

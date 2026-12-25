@@ -11,7 +11,8 @@ the **architectural expectations** environments must satisfy.
 | Tier | Purpose | Data | Human gate to promote out |
 |---|---|---|---|
 | **Local / Dev** | Individual development and experimentation. | Synthetic / non-sensitive. | — |
-| **Staging** | Integration and pre-production validation. | Non-production or masked. | Required per change process. |
+| **Staging** | Integration and pre-production validation. | Non-production or masked. | Required per standard change process. |
+| **Dedicated solo founder synthetic staging** | Explicit bounded experiment under [ADR-022](../adr/ADR-022-solo-founder-governance.md); not existing staging. | Synthetic only; no masked/copy of production data, customer or protected data. | Actual human founder scope/run/result approval with independent Astra technical/security evidence; no direct promotion. Standard production gates remain. |
 | **Production** | Real customers, real outcomes. | Canonical, sensitive. | Required where policy demands. See [../governance/human-gates.md](../governance/human-gates.md). |
 
 The exact set and names are finalized by `aion-infra` via an ADR; the invariants
@@ -36,6 +37,18 @@ flowchart LR
   governed, and masked path.
 - **Promotion is a governed change**, not a file copy. See
   [../governance/change-management.md](../governance/change-management.md).
+
+For the named `solo-founder-synthetic-staging-v1` profile, dedicated project,
+environment, scoped service identity, network, DB and migration/app roles,
+fixture credentials, state/evidence storage and Environments protection must
+be isolated and verified before use. The founder's signed actual run packet
+sets enforceable total spend and resources, start/end and expiry, named
+egress, exact candidate and previous staging rollback artifacts and restore
+requirements. No broad or production reach, real provider mutation, live
+dispatch or credential reuse. This architectural profile does not configure
+a provider setting or authorize provisioning; all actual controls must be
+separately verified, and existing staging/production protections cannot be
+weakened.
 
 ## Relationship to other layers
 
