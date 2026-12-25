@@ -64,6 +64,10 @@ may hold operator and authorized maintainer roles for that profile only; AI
 review is not a human signature and never an approval decision. Prior explicit
 human approval of the exact target, payload, hard spend/window/network limits
 and rollback is required, as is verified platform protection/permission.
+[ADR-023](../adr/ADR-023-one-off-solo-staging-cost-target.md) permits a sole
+private-packet-bound, one-off dollar-ceiling design exception, not a spending
+cap or actual paid run. The exact founder cost-uncertainty authorization,
+hard time/resource/network bounds and automatic teardown are still required.
 No provider protection may be bypassed. Outside the dedicated isolated
 synthetic profile, the standard independent human controls remain unchanged.
 The policy is not authorization to run, spend, approve a merge/deploy or change

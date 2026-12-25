@@ -44,7 +44,10 @@ fixture credentials, state/evidence storage and Environments protection must
 be isolated and verified before use. The founder's signed actual run packet
 sets enforceable total spend and resources, start/end and expiry, named
 egress, exact candidate and previous staging rollback artifacts and restore
-requirements. No broad or production reach, real provider mutation, live
+requirements. The only dollar-ceiling design exception is the one-off private
+packet in [ADR-023](../adr/ADR-023-one-off-solo-staging-cost-target.md); hard
+resource/time/network controls and independently armed teardown still apply.
+No actual paid creation or execution is approved. No broad or production reach, real provider mutation, live
 dispatch or credential reuse. This architectural profile does not configure
 a provider setting or authorize provisioning; all actual controls must be
 separately verified, and existing staging/production protections cannot be

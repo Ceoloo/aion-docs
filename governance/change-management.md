@@ -45,7 +45,10 @@ Separate Astra technical/security reviews are evidence, not human approvals.
 The sole founder must be the verified human operator and authorized maintainer,
 approve the exact bounded payload before execution and record the actual
 post-probe decision. Enforce hard cost/window/network/rollback controls and
-provider protections; no active release approval, environment setting, target,
+provider protections. [ADR-023](../adr/ADR-023-one-off-solo-staging-cost-target.md)
+allows a single, privately scoped cost-alert target exception to the dollar
+ceiling only. The separately reviewed exact paid plan and all other limits
+remain required; no active release approval, environment setting, target,
 credential or expense is authorized by the ADR. Production, ordinary staging,
 customer/protected data and real external writes retain existing stricter
 independent human controls.
