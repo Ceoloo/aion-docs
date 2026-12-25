@@ -37,6 +37,19 @@ flowchart LR
   human approval before they reach production.
 - **Every change is observable.** The change and its outcome are traceable.
 
+## Dedicated solo-founder synthetic staging
+
+[ADR-022](../adr/ADR-022-solo-founder-governance.md) defines a limited alternate
+review procedure for a named isolated synthetic-only **nonproduction** profile.
+Separate Astra technical/security reviews are evidence, not human approvals.
+The sole founder must be the verified human operator and authorized maintainer,
+approve the exact bounded payload before execution and record the actual
+post-probe decision. Enforce hard cost/window/network/rollback controls and
+provider protections; no active release approval, environment setting, target,
+credential or expense is authorized by the ADR. Production, ordinary staging,
+customer/protected data and real external writes retain existing stricter
+independent human controls.
+
 ## What "significant enough for an ADR" means
 
 Record an ADR when a change:

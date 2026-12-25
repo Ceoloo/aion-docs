@@ -54,6 +54,21 @@ engine, **not** by the worker executing the action.
    throughput; under-gating high-risk work destroys trust. Calibrate via
    [risk-levels.md](risk-levels.md).
 
+## Solo founder synthetic staging (ADR-022)
+
+[ADR-022](../adr/ADR-022-solo-founder-governance.md) permits a named alternate
+review path only for `solo-founder-synthetic-staging-v1`: two distinct,
+independent Astra technical/security review records and exact automated
+evidence, with the founder's actual human scope-specific decision. The founder
+may hold operator and authorized maintainer roles for that profile only; AI
+review is not a human signature and never an approval decision. Prior explicit
+human approval of the exact target, payload, hard spend/window/network limits
+and rollback is required, as is verified platform protection/permission.
+No provider protection may be bypassed. Outside the dedicated isolated
+synthetic profile, the standard independent human controls remain unchanged.
+The policy is not authorization to run, spend, approve a merge/deploy or change
+an Environment.
+
 ## Relationship to autonomy maturity
 
 As workflows earn trust through validated outcomes, some low-risk gates may be

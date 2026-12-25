@@ -3,10 +3,10 @@
 - **Parent:** [AIO-121](https://linear.app/aion-empire/issue/AIO-121/p0-forge-persistent-keycloak-staging-authorization-security-sign-offs)
 - **Children:** [AIO-122](https://linear.app/aion-empire/issue/AIO-122) security · [AIO-123](https://linear.app/aion-empire/issue/AIO-123) maintainer · [AIO-124](https://linear.app/aion-empire/issue/AIO-124) operator
 - **Plan:** [../../../architecture/sentinel-runtime-data-trust-boundary-verification.md](../../../architecture/sentinel-runtime-data-trust-boundary-verification.md)
-- **Status:** **NOT APPROVED** — human slots S1–S5 required
+- **Status:** **NOT APPROVED** — historical standard human slots S1–S5 not fulfilled; new alternate procedure below is not a completed approval
 - **Updated:** 2026-11-10
 
-No AI sign-off. CI Keycloak green ≠ persistent staging approval ≠ production.
+No AI sign-off or human impersonation. CI Keycloak green ≠ persistent staging approval ≠ production. [ADR-022](../../../adr/ADR-022-solo-founder-governance.md) supplies an alternate reviewer-staffing procedure only for the separately verified named synthetic staging profile. This evidence packet remains historical NOT APPROVED; the blank standard slots are not retroactively filled.
 
 ## Technical evidence already available (CI / draft only)
 
@@ -90,3 +90,24 @@ No AI sign-off. CI Keycloak green ≠ persistent staging approval ≠ production
 5. Record S5; keep Forge workers OFF
 
 Missing any slot ⇒ boundary remains **NOT APPROVED**.
+
+
+## Optional ADR-022 dedicated synthetic staging packet — NOT APPROVED
+
+**Profile:** `solo-founder-synthetic-staging-v1` (not existing staging or production). Use only for a newly scoped eligible exact run; do not rewrite/replace prior evidence. See [alternate verification slots](../../../architecture/sentinel-runtime-data-trust-boundary-verification.md#61-dedicated-solo-founder-synthetic-profile-only) and [ADR-022](../../../adr/ADR-022-solo-founder-governance.md). The standard independent-human procedure above remains in force outside this specifically approved profile.
+
+| Required packet field (private evidence, no secret values) | Actual evidence / decision |
+|---|---|
+| S1 / AIO-121: dedicated project/environment/region/network, distinct service identity, separate DB and app/migrator, state/evidence storage, fixture tenant; synthetic-only proof; actual scope and no higher-tier reach | |
+| Enforced total budget/currency/resource quota, automatic stop/cleanup, exact start/end UTC + local window, expiry/revoke plan; named allowlisted endpoints | |
+| Exact reviewed repo/SHAs/trees and immutable candidate + trusted previous staging rollback digests, migration/ACL/RLS plan, restore/rollback procedure, stop triggers and responsible maintainer | |
+| Exact packet/payload hash; explicit founder human target approval decision + actual identity/timestamp | |
+| S2 / AIO-122: separate Astra technical reviewer session and model, time, exact evidence links/hashes, findings and blockers | |
+| S2 / AIO-122: second Astra security reviewer session and model (distinct/no implementation), time, exact evidence links/hashes, threat, isolation/egress/rights and rollback findings | |
+| Exact-head automated positive/negative/fail-closed and reproducibility/restore evidence; resolved blocking findings; bounded residual risk | |
+| Explicit founder human acceptance of the review and scope/residuals (AI reviews are NOT independent human signatures) | |
+| S3 / AIO-123: actual founder maintainer identity/permissions if combining roles; verified platform/Environment protection and distinct scoped identities; readiness decision/time | |
+| S4 / AIO-124: actual human founder authorization on exact immutable payload/limits/window, and verified protected-main first-attempt founder initiator plus genuine required platform approval-history record (exact environment/user/state, packet/plan/run IDs); AUTHORIZED RUN / DENY + identity/time | |
+| S5 / AIO-124: actual staging probe evidence, boundary and rollback outcomes, spend/window/cleanup; founder APPROVE ISOLATED TEST / DENY + identity/time | |
+
+No actual dedicated environment, target, credential, spend or run is approved here. S1–S4 and evidence must be complete **before** a specific execution; S5 is post-test qualification only. Any missing, changed, expired or unverified field, failed guard, unresolved block or platform restriction halts the run; no self-approval, policy/settings bypass, credential impersonation, hidden rerun or automatic fallback. Actual provider permissions and required protected Environment reviews remain mandatory. Real customer/protected/copied production data, production release, Forge workers, Hermes live scopes, real connector/provider dispatch and remote node workloads are explicitly excluded. GE-001 / CRM-001 and release-set gates remain independent. AI technical/security review is evidence, not human reviewer signature.
