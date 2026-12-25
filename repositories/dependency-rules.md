@@ -52,6 +52,22 @@ diverged contract surfaces. The current lock is recorded in
 bump it and all pins together, as one reviewed change, and only to commits
 reachable from a branch (never a dangling SHA).
 
+## Bounded components (ADR-021)
+
+The canonical source dependency matrix above is unchanged. Operational flow does not imply an import dependency.
+
+| Component | Allowed boundary | Never authority for |
+|---|---|---|
+| Agent OS | Runtime-injected, versioned Core harness port (ADR-011), with scoped authenticated resource admission to Compute | Core policy/approval, canonical schema, dispatch outside Runtime |
+| Compute | Scoped resource eligibility, admission/lease and local veto; sanitized evidence through the adapter | Business authorization or agent task planning |
+| Sentinel | Trusted verification at Runtime, using the existing reviewed pinned verifier interface | Core grants, canonical bindings or new ingress |
+| Action Engine | Authenticated Runtime HTTP, local queue and ADR-009 typed Decision Plane | Governed side effects, independent approvals or canonical outcomes |
+| Products | Existing permitted build-time Core/Data contract dependencies and product-local storage; authenticated Runtime API for governed actions | Direct provider mutations, canonical SQL bypass, parallel policy |
+
+No satellite imports Core/Data as a parallel control plane. Core never imports a concrete satellite or performs direct network calls to it; Runtime supplies the adapter. Data owns canonical external references and inert intake receipts, including durable linkage to canonical execution; local queue/checkpoint/lease journals remain subordinate. Infra consumes immutable built artifacts only. Protected data remains in the approved sovereign boundary; ADR-012/016/017/018 apply. ADR-004 and ADR-020 still define their own satellite ownership.
+
+**Pin lock reconciliation remains open:** the recorded historical proposed lock does not reflect all currently consumed pins. Preserve the currently consumed Continuous Assurance contract; reconcile Core lineage and Data migration 0016 before 0017–0019, then review exact matching consumer pins as one release set. No adoption of a new default pin or activation by this document; see the [implementation register](../roadmap/sovereign-platform-implementation-register.md).
+
 ## Hard rules
 
 1. **Dependencies flow downward, never upward.** Products and runtime depend on
