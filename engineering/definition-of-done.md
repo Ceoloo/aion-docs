@@ -14,6 +14,11 @@ Definition of Done qualifies a *change*.
 - [ ] **Contracts are honored.** Any API/event/data contract it touches is
   updated to standard, additive-safe or properly versioned.
   ([api](api-standards.md), [event](event-standards.md), [data](data-contracts.md))
+- [ ] **New or materially changed implementation boundaries are replaceable.**
+  Use the owning capability/port, versioned contract and qualified adapter;
+  record the applicable conformance/swap, fail-closed authority, uncertain-effect
+  and continuity evidence required by [ADR-024](../adr/ADR-024-platform-capability-interoperability.md).
+  A passing fixture or manifest does not authorize activation or release.
 - [ ] **It is tested.** Deterministic behavior — including failure paths — is
   covered and passes in CI. ([testing](testing.md))
 - [ ] **AI behavior is evaluated.** If it changes model-driven behavior, evals

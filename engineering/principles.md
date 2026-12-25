@@ -45,6 +45,12 @@ Codex, Grok, Kimi/OpenClaw, API tools, deterministic services, human operators.
 [../architecture/control-plane.md](../architecture/control-plane.md) and
 [../architecture/execution-layer.md](../architecture/execution-layer.md).
 
+Across all meaningful boundaries, own the capability contract and canonical
+state, not the implementation. Design models, harnesses, tools and their
+adapters as separately replaceable under versioned contracts. Discovery is not
+authority; prove compatibility, unchanged security and safe recovery before a
+swap. See [ADR-024](../adr/ADR-024-platform-capability-interoperability.md).
+
 ---
 
 ## 3. Human Authority
