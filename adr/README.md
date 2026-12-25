@@ -89,4 +89,5 @@ prematurely.** Record the required capability and defer:
 | [ADR-020](ADR-020-aion-security-repo-ownership.md) | `aion-security` Repository Ownership | Accepted |
 | [ADR-021](ADR-021-sovereign-agent-platform-boundaries.md) | Sovereign Agent Platform — Bounded Execution Components | Accepted (ownership / boundaries only) |
 | [ADR-022](ADR-022-solo-founder-governance.md) | Solo Founder Governance — isolated synthetic staging only | Accepted (policy only; no run authorization) |
+| [ADR-023](ADR-023-one-off-solo-staging-cost-target.md) | One-off isolated synthetic staging cost-target exception | Accepted (design only; no paid creation or run authorization) |
 

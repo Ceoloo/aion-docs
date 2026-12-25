@@ -99,7 +99,8 @@ Missing any slot ⇒ boundary remains **NOT APPROVED**.
 | Required packet field (private evidence, no secret values) | Actual evidence / decision |
 |---|---|
 | S1 / AIO-121: dedicated project/environment/region/network, distinct service identity, separate DB and app/migrator, state/evidence storage, fixture tenant; synthetic-only proof; actual scope and no higher-tier reach | |
-| Enforced total budget/currency/resource quota, automatic stop/cleanup, exact start/end UTC + local window, expiry/revoke plan; named allowlisted endpoints | |
+| Enforced total budget/currency/resource quota by default, automatic stop/cleanup, exact start/end UTC + local window, expiry/revoke plan; named allowlisted endpoints | |
+| Only for [ADR-023](../../../adr/ADR-023-one-off-solo-staging-cost-target.md): reference the founder-controlled **private** one-off packet and integrity record, revised provider cost estimate/alert target and possible overrun, verified hard resource/time/network and independently armed teardown inventory and explicit later founder paid-run approval. Keep identifying details and private links out of public evidence. | |
 | Exact reviewed repo/SHAs/trees and immutable candidate + trusted previous staging rollback digests, migration/ACL/RLS plan, restore/rollback procedure, stop triggers and responsible maintainer | |
 | Exact packet/payload hash; explicit founder human target approval decision + actual identity/timestamp | |
 | S2 / AIO-122: separate Astra technical reviewer session and model, time, exact evidence links/hashes, findings and blockers | |
