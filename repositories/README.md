@@ -48,6 +48,9 @@ flowchart TD
 | **aion-security** | TechOps blue Continuous Assurance ops + red adversarial harnesses — Gateway client only ([ADR-020](../adr/ADR-020-aion-security-repo-ownership.md)) | [aion-security.md](aion-security.md) |
 | **aion-creative-os** (`aion-creative-os-CVD`) | Creative OS product module: media, clips, edit plans, renders; opens in the Workspace under the [Product Module Contract](../architecture/product-module-contract.md) ([ADR-015](../adr/ADR-015-workspace-product-module-contract.md), Proposed) | [aion-creative-os.md](aion-creative-os.md) |
 | **aion-action-engine** | Action Queue (Signal → Action → Approval → Outcome) + the Decision Plane `@aion/decision-engine` ([ADR-009](../adr/ADR-009-decision-plane.md)) — operational module, not a control plane | [aion-action-engine.md](aion-action-engine.md) |
+| **AION-Agent-OS** | Bounded execution harness, lifecycle and checkpoints; Runtime-injected adapter, not authority | [ADR-021](../adr/ADR-021-sovereign-agent-platform-boundaries.md) |
+| **aion-compute** | Resource eligibility, admission, fenced leases and local veto; no business authorization | [ADR-021](../adr/ADR-021-sovereign-agent-platform-boundaries.md) |
+| **AION-SENTINEL** | Scoped identity verification and security signals at Runtime's trusted boundary; no independent grants | [ADR-021](../adr/ADR-021-sovereign-agent-platform-boundaries.md) |
 
 ### Outside the canonical set (AION-Sys, unresolved)
 
@@ -68,6 +71,8 @@ It must not own control-plane, schema, or gateway concerns.
 `aion-security` is a **permanent TechOps security satellite** (blue CA ops +
 red Observe-tier harnesses). It consumes Runtime over HTTP and must not become
 a parallel control plane.
+
+**[ADR-021 (Accepted boundary direction)](../adr/ADR-021-sovereign-agent-platform-boundaries.md):** these bounded components are not new canonical planes. The technical release-set reconciliation, integration and activation gates remain open.
 
 ## The rules that keep them separate
 
