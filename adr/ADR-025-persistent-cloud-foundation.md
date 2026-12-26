@@ -1,14 +1,19 @@
 # ADR-025: Persistent Cloud Foundation and Infrastructure Lifecycle Governance
 
-- **Status:** Proposed (design review only; not accepted or in force)
+- **Status:** Accepted (governance framework only; operational profile, provisioning and workload activation remain unauthorized)
 - **Date:** 2026-12-26 (America/New_York)
+- **Ratified:** 2026-12-26 (America/New_York), explicit Founder / CEO LOO decision following the documentation-only review merge in [Docs #122](https://github.com/Ceoloo/aion-docs/pull/122).
 - **Decision Owner:** Founder / CEO LOO
 - **Implementation Owner:** AION Infra, within the existing repository boundaries
 - **Related:** [ADR-002](ADR-002-runtime-host-ownership.md), [ADR-005](ADR-005-runtime-identity-plane.md), [ADR-008](ADR-008-authority-and-provenance-primitives.md), [ADR-012](ADR-012-secure-execution-layer-v1.md), [ADR-016](ADR-016-sovereign-intelligence-doctrine.md), [ADR-018](ADR-018-restricted-external-gateway.md), [ADR-021](ADR-021-sovereign-agent-platform-boundaries.md), [ADR-022](ADR-022-solo-founder-governance.md), [ADR-023](ADR-023-one-off-solo-staging-cost-target.md), [ADR-024](ADR-024-platform-capability-interoperability.md)
 
-> **Review only.** This proposal does not authorize provisioning, spending,
-> policy activation, credentials, IAM or platform settings changes, state
-> migration, deployment, workload activation or production migration.
+> **Framework ratified; operational activation denied.** The founder accepts
+> the governance framework and authorizes fresh candidate preparation for review
+> only. No provisioning, spending, operational policy/profile activation,
+> credentials, IAM or platform settings changes, state migration, deployment,
+> workload activation or production migration is authorized. Independent review
+> and actual platform permission evidence for each consequential action remain
+> required; this ratification does not attest that those reviews occurred.
 
 ## Context
 
@@ -37,7 +42,7 @@ plan and must not be repurposed or applied under this proposal.
 
 ## Decision
 
-**Proposed:** establish a separately reviewed lifecycle profile, provisionally
+**Decision:** establish a governance framework for a separately reviewed lifecycle profile, provisionally
 named `persistent-cloud-foundation-v1`, for explicitly authorized durable
 infrastructure. It is distinct from temporary synthetic experiments, ordinary
 protected staging and production. The name is a proposal, not a registered or
@@ -46,9 +51,10 @@ enabled profile.
 A persistent resource may remain only while its approved inventory, purpose,
 owner, recurring financial envelope, access and recovery controls, and periodic
 lifecycle review remain valid. Persistence is not execution authority.
-Acceptance of this architecture would establish a framework for future changes;
-it would not authorize any specific cloud resource, plan, expenditure, IAM
-binding, workload or release. Each consequential change remains separately
+Acceptance of this architecture establishes a framework for future changes;
+it does not authorize any specific cloud resource, expenditure, IAM binding,
+workload or release. Candidate preparation and plan-only review may proceed
+without cloud mutations; actual provisioning requires a fresh explicit decision. Each consequential change remains separately
 authorized under existing policy and actual platform permissions.
 
 ### 1. Distinct infrastructure lifecycle classes
@@ -342,11 +348,11 @@ decision a release.
 
 ## Implementation Notes
 
-### Proposed review and implementation order (not authorized work)
+### Incremental review and implementation order (not activation authorization)
 
 | Phase | Candidate scope / review boundary |
 | --- | --- |
-| P0 | Review ADR-025; resolve policy questions before acceptance. |
+| P0 | Framework ratified by the founder; resolve remaining implementation questions before any operational profile activation. |
 | P1 | Private inventory, lifecycle classes and environment separation. |
 | P2 | Recurring financial envelope, identity, isolation and access design. |
 | P3 | Independent review of new, exactly scoped Terraform candidate and negative cases. |
@@ -364,11 +370,11 @@ activated by listing it; existing release pins, permissions, APIs, budgets,
 infrastructure and workloads remain unchanged. Prior synthetic plan evidence
 does not qualify a fresh persistent foundation. A new exact candidate and
 evidence packet would need to be prepared and independently reviewed under
-whatever policy is later accepted, before any provisioning authorization.
+this accepted framework, before any provisioning authorization.
 
 ## Follow-up Decisions
 
-The canonical review must resolve the exact persistent profile eligibility and
+The implementation review must resolve the exact persistent profile eligibility and
 inventory, environment/identity separation, recurring cost envelope and
 monitoring controls, state/retention and recovery policy, owner and review
 cadence, enforcement and read-only observation contracts, and independent human
@@ -394,7 +400,8 @@ credential or financial commitment is accepted here.
 ### Authorization
 
 ```
-DESIGN_REVIEW_ONLY=true
+POLICY_FRAMEWORK_ACCEPTED=true
+PLAN_ONLY_PREPARATION_AUTHORIZED=true
 POLICY_ACTIVATION_AUTHORIZED=false
 PROVISIONING_AUTHORIZED=false
 SPENDING_AUTHORIZED=false
@@ -403,9 +410,12 @@ WORKLOAD_ACTIVATION_AUTHORIZED=false
 PRODUCTION_MIGRATION_AUTHORIZED=false
 ```
 
-This ADR remains **Proposed** until expressly reviewed and accepted through the
-canonical human governance process. A draft pull request, review, or even
-documentation-only merge of the Proposed text is not policy activation.
-Acceptance of the framework alone would not authorize execution. No
-provisioning, expenditure, policy activation, credentials, cloud/platform
-settings, workload or production change is authorized by this proposal.
+The Founder / CEO LOO explicitly accepts this governance framework and directs
+fresh candidate preparation and plan-only review. Docs #122 recorded the
+Proposed text, not a prior policy acceptance; this ratification is the separate
+human policy disposition. No independent technical/security review evidence is
+asserted by this record. The named profile remains unregistered and disabled;
+its concrete eligibility, enforcement and financial envelope require separate
+review and authorization. A plan or accepted ADR is not execution authority.
+No provisioning, expenditure, operational policy/profile activation, credential,
+cloud/platform settings, workload or production change is authorized.

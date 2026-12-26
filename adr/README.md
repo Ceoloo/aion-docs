@@ -91,4 +91,5 @@ prematurely.** Record the required capability and defer:
 | [ADR-022](ADR-022-solo-founder-governance.md) | Solo Founder Governance — isolated synthetic staging only | Accepted (policy only; no run authorization) |
 | [ADR-023](ADR-023-one-off-solo-staging-cost-target.md) | One-off isolated synthetic staging cost-target exception | Accepted (design only; no paid creation or run authorization) |
 | [ADR-024](ADR-024-platform-capability-interoperability.md) | Platform-wide Capability Interoperability and Replaceability | Accepted (architecture principle only; no activation or release authorization) |
+| [ADR-025](ADR-025-persistent-cloud-foundation.md) | Persistent Cloud Foundation and Infrastructure Lifecycle Governance | Accepted (governance framework only; no operational activation, spend or provisioning) |
 
