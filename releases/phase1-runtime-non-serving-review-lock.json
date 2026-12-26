@@ -1,0 +1,126 @@
+{
+  "schema": "aion.phase1.review-lock.v1",
+  "status": "qualified-in-disposable-ci / non-serving / not-approved-for-deployment",
+  "recorded_utc": "2026-12-25T01:06:40Z",
+  "runtime": {
+    "repository": "Ceoloo/aion-runtime",
+    "review_pr": 79,
+    "base": "architecture/sovereign-platform-consolidation",
+    "base_sha": "6b525094cfa861db20d05a0bb6074b9bf69a5de5",
+    "head_sha": "01aed552fc8a7bcfc1545aff21bbcd65ac06f82a",
+    "head_tree": "bf9a9d28aab5dd46ed6207633f56796958ddf304",
+    "ci_merge_sha": "11a50302d8eb8e3c779490e8182d3abf8b084214",
+    "ci_merge_tree": "bf9a9d28aab5dd46ed6207633f56796958ddf304",
+    "source_review_url": "https://github.com/Ceoloo/aion-runtime/pull/79",
+    "companion_acl_pr": 78,
+    "companion_acl_sha": "0e9e72ae203e65a65e20d08dca7fe681147d1d5b",
+    "ci_only_refs": true
+  },
+  "dependencies": [
+    {
+      "repository": "Ceoloo/aion-core",
+      "source_sha": "d609d96517e3fb0bf58f1876f12b1f4c9465b252",
+      "source_tree": "381760df36e281de4a48deb22cff9274fe888619",
+      "scope": "runtime and nested Data Core exact same source",
+      "standalone_ci_runs": [
+        {
+          "url": "https://github.com/Ceoloo/aion-core/actions/runs/51454225617",
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "repository": "Ceoloo/aion-data",
+      "source_sha": "dc610fc1dd9190f26dac18ad009971f7d9271889",
+      "source_tree": "64825959601646a63f89ca12462dd51c5b16dfef",
+      "scope": "exact combined Data candidate",
+      "standalone_ci_runs": [
+        {
+          "url": "https://github.com/Ceoloo/aion-data/actions/runs/51697236390",
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "repository": "Ceoloo/AION-SENTINEL",
+      "source_sha": "b2ff8d26e0a0c2ed3265bb72440f346fc15d80b7",
+      "source_tree": "81e375c896365591071a6a4e00c1fc334bdce99f",
+      "scope": "unchanged Runtime vendor pin",
+      "standalone_ci_runs": []
+    },
+    {
+      "repository": "Ceoloo/AION-Agent-OS",
+      "source_sha": "a6caa0a42162fcc55886854e7785de387c5641ac",
+      "source_tree": "f80407ff9daf8b457aceef1cde726bc934525b84",
+      "scope": "synthetic fixture only",
+      "standalone_ci_runs": []
+    }
+  ],
+  "evidence": {
+    "runtime_full_verify": {
+      "run_id": 51698619610,
+      "job_id": 159814326673,
+      "conclusion": "success",
+      "url": "https://github.com/Ceoloo/aion-runtime/actions/runs/51698619610/job/159814326673",
+      "includes": [
+        "exact vendor heads including nested Core",
+        "canonical migration → Runtime ready and smoke",
+        "020 schema migration history checksum/ACL/RLS replay",
+        "missing/empty grants preflight",
+        "synthetic gateway / harness / auth / registry / Mission 001–009 / revenue / fake CRM and fake Twenty / IE-002 / platform / Agent OS fixture / UIF dispatch contract model"
+      ]
+    },
+    "connector": {
+      "run_id": 51698619610,
+      "job_id": 159814327067,
+      "conclusion": "success",
+      "url": "https://github.com/Ceoloo/aion-runtime/actions/runs/51698619610/job/159814327067",
+      "scope": "exact candidate Data binding/reference/idempotent inert receipt compatibility with disposable PostgreSQL and process restart; no real connector dispatch"
+    },
+    "grants_replay": {
+      "run_id": 51698619729,
+      "job_id": 159814326785,
+      "conclusion": "success",
+      "url": "https://github.com/Ceoloo/aion-runtime/actions/runs/51698619729/job/159814326785",
+      "scope": "five progressively populated synthetic replay cases including ledger read-only and migrator retained access"
+    },
+    "image": {
+      "run_id": 51698619610,
+      "job_id": 159815111049,
+      "conclusion": "success",
+      "url": "https://github.com/Ceoloo/aion-runtime/actions/runs/51698619610/job/159815111049",
+      "manifest_digest": "sha256:0d5729d2338e5fc8a3c862618c9de9173ae0bedfd7ea0ec53f86e427444f934c",
+      "config_digest": "sha256:0351fe3b70be098a83b35e4437f4fb64a103a5cca8c5885e4bb5851a58501bcd",
+      "serving_sha_reported_by_disposable_test": "11a50302d8eb8e3c779490e8182d3abf8b084214",
+      "migrations_applied": 20,
+      "grants_complete": true,
+      "exact_acl_rls_checksum_assertion": true,
+      "readiness_200": true,
+      "source_tree_matches_review_head": true,
+      "packaging_hygiene": true,
+      "published": false,
+      "preserved_artifact_verified": false,
+      "registry_digest_reference": null,
+      "scope": "ephemeral image inside disposable CI only, fake CRM; digest identifies the image that was tested but does not identify a retrievable registry artifact"
+    },
+    "release_publish_job": {
+      "run_id": 51698619610,
+      "job_id": 159815113271,
+      "conclusion": "skipped"
+    }
+  },
+  "unresolved": [
+    "AIO-121/122/123/124 independent staging authorization, readiness and maintainership gates; no persistent staging initiated",
+    "Review/approve exact version set and separately approve coordinated source integration; branch heads, tree equality and current canonical release record must be rechecked before any change",
+    "Retain a reviewed candidate artifact by immutable digest in an explicitly authorized non-production path and prove that same retained digest; current disposable image not verified retrievable",
+    "Exact prior production artifact and post-migration rollback/restore compatibility unqualified; do not infer from source-level old grant test",
+    "Runtime dispatch implementation, real Paperclip/Herdr/IAN connectivity and persistence boundaries unverified; UIF-003 model is not dispatch",
+    "Production readiness/GE-001, real CRM writes, incident evidence/cleanup and release pin promotion retain canonical gates; not authorized by this lock"
+  ],
+  "deployment_authorization": false,
+  "production_effects_observed": false
+}
