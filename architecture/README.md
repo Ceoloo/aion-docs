@@ -31,6 +31,7 @@ It defines architecture and contracts — not implementation.
 | [agent-security-evidence-contract.md](agent-security-evidence-contract.md) | **2026-11-09** Consequential execution evidence chain + ASE-* predeployment tests. |
 | [sentinel-runtime-data-trust-boundary-verification.md](sentinel-runtime-data-trust-boundary-verification.md) | **2026-11-09** Sentinel→Runtime→Data staging verification plan (AIO-121/122 gates). |
 | [nci-authority-policy-contract.md](nci-authority-policy-contract.md) | **AIO-153, Proposed** — Native Computer Intelligence: binding, tiers, approvals, credentials, kill switch, fail-closed rules. |
+| [nci-evidence-recovery-records.md](nci-evidence-recovery-records.md) | **AIO-156, Proposed** — NCI evidence records, checkpoints, reconciliation, retention, tenant-isolation tests. |
 | [revenue-ledger-v1.md](revenue-ledger-v1.md) | **2026-11-10** Commercial ledger planes — invoices, collections, costs, client margin. |
 | [continuous-assurance-v1.md](continuous-assurance-v1.md) | **AIO-47** Continuous Assurance check catalog, cadence, evidence, escalation. |
 | [../governance/financial-action-policy.md](../governance/financial-action-policy.md) | Cross-vertical financial-action authorization loop (SIS-GX-11). |
