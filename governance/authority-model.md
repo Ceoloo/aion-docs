@@ -39,7 +39,7 @@ metric, permission, and API contract has **exactly one canonical owner.**
 | workflow, agent, permission, tool contract | aion-core |
 | product, product experiment (platform product plane) | aion-products |
 | product-module satellite product entities (media, edit plans, renders, …) | the module repo (e.g. `aion-creative-os-CVD`) per [ADR-015](../adr/ADR-015-workspace-product-module-contract.md) (Proposed) |
-| built-in app product records (Music Label), kept apart from governance records | aion-data, per [ADR-015](../adr/ADR-015-workspace-product-module-contract.md#proposed-amendment-2026-12-26-built-in-apps) (amendment Proposed) |
+| built-in app product records (Music Label), kept apart from governance records | aion-data, per [ADR-015](../adr/ADR-015-workspace-product-module-contract.md#amendment-2026-12-26-built-in-apps) (amendment Accepted) |
 | environment, secret store, deployment pattern | aion-infra |
 | architecture, standard, ADR, terminology | aion-docs |
 

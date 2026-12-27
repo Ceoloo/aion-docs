@@ -1,7 +1,7 @@
 # ADR-015: Workspace Product Module Contract; Creative OS as the First Module
 
-- **Status:** Proposed
-- **Date:** 2026-10-15; amendment proposed 2026-12-26
+- **Status:** Proposed, except the [built-in apps amendment](#amendment-2026-12-26-built-in-apps), which is Accepted
+- **Date:** 2026-10-15; built-in apps amendment accepted 2026-12-26
 - **Decision Owners:** CEO LOO (accountable); Architect (review)
 - **Related:** [ADR-002](ADR-002-runtime-host-ownership.md),
   [ADR-004](ADR-004-aion-desks-repo-ownership.md),
@@ -121,10 +121,12 @@ module data store are stated in the contract. **No platform-wide vendor is
 selected here** (capability-over-vendor rule). Creative OS's use of Supabase is
 a product-internal choice inside its boundary, not a platform standard.
 
-## Proposed amendment (2026-12-26): built-in apps
+## Amendment (2026-12-26): built-in apps
 
-**Status: Proposed.** It changes this ADR for some products, so it needs its own
-yes from the Decision Owner. Everything above still applies to satellites.
+**Status: Accepted by CEO LOO on 2026-12-26**, with Music Label as the first
+approved built-in app. It changes this ADR for named built-in apps only. The rest of
+this ADR stays Proposed and still describes satellites. Music Label is no longer a
+candidate satellite, wherever this ADR or the contract lists it as one.
 
 ### Why
 
@@ -160,7 +162,7 @@ a satellite.
 4. It can release at the Workspace's and Runtime's pace.
 5. The Decision Owner approved it as built-in, by name, in this ADR.
 
-Approved built-in apps: **Music Label** (approved only if this amendment is accepted).
+Approved built-in apps: **Music Label** (CEO LOO, 2026-12-26).
 
 **Rules for a built-in app's records**
 
@@ -199,7 +201,7 @@ of the five tests is the signal to raise it, not permission to move.
 
 - **Make Music Label a satellite, as first written.** Clean against this ADR, but
   needs a new service, store, SSO handoff and adapter, and moving the merged tables.
-  **Still the fallback** if this amendment is refused.
+  Rejected for Music Label while it passes the five tests.
 - **Put every product's records in `aion-data`.** Rejected: brings back the problem
   Alternative D describes, for media-heavy products above all.
 - **Leave it undecided.** Rejected: each new app would settle it by accident.
@@ -215,11 +217,6 @@ of the five tests is the signal to raise it, not permission to move.
   tenant using Music Label, and need handling to match.
 - **Risk:** "built-in" becomes the easy default. The five tests and the named list
   are the guard.
-
-### If refused
-
-Turn nothing on. Raise a decision on moving the Music Label tables to a module
-store with a new forward migration. Migration `0025` is not edited.
 
 ## Alternatives Considered
 

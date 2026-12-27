@@ -75,6 +75,6 @@ validated outcomes. See [../missions/lifecycle.md](../missions/lifecycle.md).
   Workspace product-module satellite owns its **module product entities** under
   the [Product Module Contract](product-module-contract.md); it still must not
   own governance records or invent parallel platform entities. **Built-in apps
-  (proposed 2026-12-26)** keep product records in `aion-data` instead; see
-  [ADR-015](../adr/ADR-015-workspace-product-module-contract.md#proposed-amendment-2026-12-26-built-in-apps).
+  (accepted 2026-12-26)** keep product records in `aion-data` instead; see
+  [ADR-015](../adr/ADR-015-workspace-product-module-contract.md#amendment-2026-12-26-built-in-apps).
 - **Every product traces to a mission.**
