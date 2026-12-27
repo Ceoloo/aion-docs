@@ -32,6 +32,7 @@ It defines architecture and contracts — not implementation.
 | [sentinel-runtime-data-trust-boundary-verification.md](sentinel-runtime-data-trust-boundary-verification.md) | **2026-11-09** Sentinel→Runtime→Data staging verification plan (AIO-121/122 gates). |
 | [nci-authority-policy-contract.md](nci-authority-policy-contract.md) | **AIO-153, Proposed** — Native Computer Intelligence: binding, tiers, approvals, credentials, kill switch, fail-closed rules. |
 | [nci-evidence-recovery-records.md](nci-evidence-recovery-records.md) | **AIO-156, Proposed** — NCI evidence records, checkpoints, reconciliation, retention, tenant-isolation tests. |
+| [nci-threat-model-release-gates.md](nci-threat-model-release-gates.md) | **AIO-159, Proposed** — NCI threats mapped to rules and tests; release gates, all not met. |
 | [revenue-ledger-v1.md](revenue-ledger-v1.md) | **2026-11-10** Commercial ledger planes — invoices, collections, costs, client margin. |
 | [continuous-assurance-v1.md](continuous-assurance-v1.md) | **AIO-47** Continuous Assurance check catalog, cadence, evidence, escalation. |
 | [../governance/financial-action-policy.md](../governance/financial-action-policy.md) | Cross-vertical financial-action authorization loop (SIS-GX-11). |
