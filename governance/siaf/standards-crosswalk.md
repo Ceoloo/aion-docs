@@ -23,7 +23,7 @@ stored copy, the copy was dated between October and December 2026.
 | [MITRE ATLAS](https://github.com/mitre-atlas/atlas-data/releases) | v2026.11, 27 November 2026 | Threat knowledge base | Applicable by choice | The current name of T0057, marked † below |
 | [OECD AI Principles](https://legalinstruments.oecd.org/public/doc/648/648.en.pdf) | OECD/LEGAL/0449, adopted May 2019, revised November 2023 and 3 May 2024 | Non-binding | Applicable by choice | |
 | [Singapore Model AI Governance Framework for Agentic AI](https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf) | 1.5, 20 May 2026, updated 5 June 2026 | Governance guidance | Undetermined | Its legal status is not stated in the text read. Singapore law was not reviewed |
-| [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng) | Regulation (EU) 2024/1689, consolidated 27 July 2026 after [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202601744) | Law | **Undetermined, needs counsel** | AION's role, any EU nexus, and any high-risk use |
+| [EU AI Act](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02024R1689-20260727) | Regulation (EU) 2024/1689, consolidated 27 July 2026 after [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202601744) | Law | **Undetermined, needs counsel** | AION's role, any EU nexus, and any high-risk use |
 | [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng) | Regulation (EU) 2016/679, 27 April 2016 | Law | **Undetermined, needs counsel** | Article text was not read, so no article mapping is made |
 | [EU Cloud Sovereignty Framework](https://commission.europa.eu/document/download/09579818-64a6-4dd5-9577-446ab6219113_en) | 1.2.1, October 2025 | Procurement tool, not law | Reference only | Whether a later version exists |
 
@@ -69,8 +69,8 @@ SIAF control in v0.1. That is a known coverage gap.
 
 ## 3. ATLAS, OECD, Singapore and the EU
 
-ATLAS ids use release 2026.11. **†** means its entry was not
-found in the part of that release that was read. EU AI Act articles are subject pointers for counsel.
+ATLAS ids use release 2026.11. **†** means the entry was not found in the part of
+that release that was read. EU AI Act articles are subject pointers for counsel.
 They do not say the article applies to AION.
 
 | Control | MITRE ATLAS | OECD | Singapore dimension | EU AI Act | EU cloud objective |

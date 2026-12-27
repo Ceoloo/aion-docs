@@ -162,7 +162,7 @@ GE-001 stays the critical path. None of this work displaces it.
 
 | Step | Work | Gate |
 |---|---|---|
-| 1. Agree | Review the controls, owners, hard stops and workload contract (AIO-104) | Architect and Security approve |
+| 1. Agree | Review the controls, owners, hard stops and [workload contract](workload-sovereignty-contract.md) | Architect and Security approve |
 | 2. Inventory | List systems and owners. Classify each workload (GOV-01, GOV-02, SOV-01) | Executive owner signs |
 | 3. Enforce | Close the gaps below through existing lanes: AIO-55, SOV-002, SOV-003 | Negative tests pass in CI |
 | 4. Customer zero | Run all twelve checks in one named staging environment, with an offline drill | AIO-105. A reviewer reproduces the evidence |
