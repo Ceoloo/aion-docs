@@ -72,7 +72,7 @@ infrastructure layer that makes autonomous digital labor operable for SMBs.
 | [techops-dealer-rental-security-overlay.md](techops-dealer-rental-security-overlay.md) | **AIO-51** Dealer/rental overlay + pricing governance |
 | [techops-security-operations-lite.md](techops-security-operations-lite.md) | Recurring assurance / SecOps Lite SKU (design) |
 | [aion-data-sovereignty-licensing-execution-spec.md](aion-data-sovereignty-licensing-execution-spec.md) | **DSL-001** 90-day Data Sovereignty & Licensing validation (P-AIO-9) |
-| [data-sovereignty-licensing/](data-sovereignty-licensing/) | **DSL-001** delivery kit (draft): source playbook and scoring rubric |
+| [data-sovereignty-licensing/](data-sovereignty-licensing/) | **DSL-001** delivery kit (draft): source playbook, scoring rubric, Data Asset Registry prototype |
 
 ## Program tracker
 

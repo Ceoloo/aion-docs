@@ -10,6 +10,7 @@ use them.
 |---|---|---|
 | 1. Research companies | [Permitted-source playbook](permitted-source-playbook.md) | AIO-93 |
 | 2. Score and review | [Qualification scoring rubric](qualification-scoring-rubric.md) | AIO-95 |
+| 3. Record data assets | [Data Asset Registry prototype](data-asset-registry/README.md) | AIO-97 |
 
 ## Ground rules
 
@@ -24,3 +25,5 @@ use them.
 | Which buyer channel, if any, is approved | AIO-90 |
 | Legal screening rules | AIO-91 |
 | Offer and prices | AIO-92 |
+| Who must sign a rights decision and a release; whether one person may do both | AIO-91, AIO-100 |
+| Whether the registry becomes an `aion-data` schema | New decision |
