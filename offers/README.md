@@ -35,6 +35,10 @@ labor operable — complementary, not replaced.
 Front door: [Security & Agent Readiness Audit](techops-security-agent-readiness-audit.md)
 → client packaging: [Governance & Security Infrastructure Audit v2](techops-governance-security-infrastructure-audit-v2.md) (AIO-48).
 
+**What a client can buy, and what is ready:** [TechOps Security Offers](techops-security-offer-ladder.md)
+(AIO-52) with its [readiness evidence](techops-security-offer-readiness.md). Secure AI
+Execution and Continuous Assurance are **not ready to sell**.
+
 **Positioning:** TechOps is not another cybersecurity reseller. It is the
 infrastructure layer that makes autonomous digital labor operable for SMBs.
 
@@ -58,6 +62,8 @@ infrastructure layer that makes autonomous digital labor operable for SMBs.
 | [support-tiers.md](support-tiers.md) | **AIO-8** Support responsibilities, tiers, severity, hour caps |
 | [client-profitability-scorecard.md](client-profitability-scorecard.md) | Monthly client margin scorecard (pairs with revenue ledger v1) |
 | [revenue-capture-appointment-os/](revenue-capture-appointment-os/) | Revenue Capture & Appointment OS — Sprint 1 locked pack + mission link |
+| [techops-security-offer-ladder.md](techops-security-offer-ladder.md) | **AIO-52** Owner-facing offer page: scope, deliverables, setup vs recurring, readiness |
+| [techops-security-offer-readiness.md](techops-security-offer-readiness.md) | **AIO-52** Internal evidence behind each readiness label, and price notes |
 | [techops-security-agent-readiness-audit.md](techops-security-agent-readiness-audit.md) | Front-door audit scorecard + readiness bands |
 | [techops-governance-security-infrastructure-audit-v2.md](techops-governance-security-infrastructure-audit-v2.md) | **AIO-48** Audit v2 pack (scorecard add-ons, exec/appendix/roadmap/offer map) |
 | [aion-customer-zero-security-baseline-2026-10-06.md](aion-customer-zero-security-baseline-2026-10-06.md) | **AIO-46** AION-as-customer-zero scored baseline |
