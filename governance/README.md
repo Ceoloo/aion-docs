@@ -19,6 +19,7 @@ actions can require human gates.
 | [risk-levels.md](risk-levels.md) | How actions are classified by risk. |
 | [business-action-risk-classification.md](business-action-risk-classification.md) | **2026-11-09** Business-action authority → Observe/Assist/Execute. |
 | [financial-action-policy.md](financial-action-policy.md) | Cross-vertical money/financing authorization loop. |
+| [siaf/framework-v0.1.md](siaf/framework-v0.1.md) | **AIO-103** Sovereign Intelligence Assurance Framework v0.1 (Proposed): twelve controls, hard stops, [catalogue](siaf/controls.yaml) and [crosswalk](siaf/standards-crosswalk.md). |
 | [change-management.md](change-management.md) | How changes reach production. |
 | [portfolio-registry.md](portfolio-registry.md) | **AIO-88** Holding portfolio registry (GROW/VALIDATE/INCUBATE/PAUSE). |
 | [investment-committee.md](investment-committee.md) | **AIO-88** Investment Committee admission and funding process. |

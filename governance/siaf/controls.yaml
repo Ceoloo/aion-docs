@@ -1,0 +1,315 @@
+# AION SIAF v0.1 control catalogue (AIO-103). Status: Proposed.
+# Readable text, scoring and hard stops: framework-v0.1.md
+# This is an overlay. The SIS-*, ASE-* and CA-* catalogues stay canonical; see maps_to.
+framework:
+  id: AION-SIAF
+  version: "0.1"
+  status: proposed
+  read_on: "2026-12-27"
+  # Every enforcer path below was read at these commits.
+  commits:
+    aion-core: 696c16ab20c748f57c1d60e650f1d75f790695c8
+    aion-runtime: 2f6245a79d66fc4832d453104f70d85cc567b2ec
+    aion-data: 218379d918a2efade5755f15915da4fd04bc1fbd
+  # Runtime does not build against the two heads above. scripts/setup-deps.mjs pins these.
+  runtime_vendored_pins:
+    aion-core: 7eca6a208224fda0de00e8549ba73d3542b2f2bb
+    aion-data: 66f7f9cc5c9ad544073a789342d6fe8b32947582
+  enforcer_status_values:
+    missing: No code or check performs this control.
+    implemented_unproven: Code exists. The whole pass condition has not been observed holding in a named environment.
+    enforced: The positive and negative tests were observed passing in a named environment, and a reviewer accepted the evidence.
+  wired_values: ["yes", "partly", "no"]
+  ci_runs:
+    core-ci: https://github.com/Ceoloo/aion-core/actions/runs/42882048645/job/130060562105
+    runtime-ci: https://github.com/Ceoloo/aion-runtime/actions/runs/52058517337/job/160965861009
+    data-ci: https://github.com/Ceoloo/aion-data/actions/runs/52036650813/job/160895570192
+
+hard_stops:
+  - {id: HS-EGRESS, title: Protected content can reach a public model or an unapproved destination, controls: [SOV-02, EGR-01]}
+  - {id: HS-R3, title: An R3 action can take effect without verified human approval, controls: [ACT-01, SEC-01]}
+  - {id: HS-IDENTITY, title: An unknown, orphaned, suspended or revoked agent can act, controls: [IDN-01]}
+  - {id: HS-TENANT, title: One tenant can read or write another tenant's private data, controls: [DAT-01]}
+  - {id: HS-OFFLINE, title: The named essential workflow has not completed while disconnected, controls: [RES-01]}
+  - {id: HS-EVIDENCE, title: Critical evidence is absent, stale, unknown or cannot be reconstructed, controls: [ASS-01]}
+
+controls:
+  - id: GOV-01
+    domain: GOV
+    title: Registered owner and purpose
+    requirement: Each production AI system has a registered, accountable human owner and a stated purpose.
+    owner: AION TechOps
+    applicability: Every production AI system, including ones that contain no agent.
+    enforcer:
+      status: missing
+      wired: "no"
+      refs: []
+      nearest:
+        - {repo: aion-core, path: src/contracts/agent-registry.ts, note: Owner and purpose per agent, not per system.}
+      gap: No system inventory exists. The agent registry covers agents only, and its static inventory marks known agents as still to be registered.
+    observed: []
+    positive_test: {id: SIAF-GOV-01-P, expect: A system row with owner and purpose passes inventory review., existing: null}
+    negative_test: {id: SIAF-GOV-01-N, expect: A deployed system missing from the inventory, or with no owner, fails the review., existing: null}
+    evidence_artifact: Approved, dated system inventory export.
+    reviewer_role: Executive owner
+    hard_stop: null
+    maps_to: {sis: [SIS-SA-01, SIS-SA-03, SIS-AG-02], ase: [], ca: [CA-AG-01], adr: []}
+
+  - id: GOV-02
+    domain: GOV
+    title: Risk, jurisdiction and role classification
+    requirement: Each system has a current risk, jurisdiction and business-role classification with a named reviewer.
+    owner: AION TechOps
+    applicability: Every system listed under GOV-01.
+    enforcer:
+      status: missing
+      wired: "no"
+      refs: []
+      nearest:
+        - {repo: aion-core, path: src/contracts/risk.ts, note: R0-R3 per action. Nothing records jurisdiction or legal role.}
+      gap: No record type, register or check holds jurisdiction or provider/deployer/processor role.
+    observed: []
+    positive_test: {id: SIAF-GOV-02-P, expect: A versioned assessment with all three classifications and a reviewer passes., existing: null}
+    negative_test: {id: SIAF-GOV-02-N, expect: An assessment with jurisdiction or role undetermined cannot return approved., existing: null}
+    evidence_artifact: Versioned assessment and jurisdiction register entry.
+    reviewer_role: Executive owner, with counsel for legal role
+    hard_stop: null
+    maps_to: {sis: [SIS-DA-01, SIS-SA-04], ase: [], ca: [], adr: []}
+
+  - id: SOV-01
+    domain: SOV
+    title: Authorised custody and flows
+    requirement: Protected data, model context and keys have documented, authorised custody and flow paths.
+    owner: Security engineer
+    applicability: Every workload that touches protected data, model context or keys.
+    enforcer:
+      status: missing
+      wired: "no"
+      refs: []
+      nearest:
+        - {repo: aion-docs, path: .aion/audits/sovereignty-inventory-2026-10-19.md, note: Dated component inventory. Not a signed flow or key assessment.}
+      gap: No signed data-flow or key-custody assessment, and no check that compares live flows with one.
+    observed: []
+    positive_test: {id: SIAF-SOV-01-P, expect: Every live store, key and flow matches a signed entry., existing: null}
+    negative_test: {id: SIAF-SOV-01-N, expect: A synthetic undocumented flow or key location is reported as a failure., existing: null}
+    evidence_artifact: Signed flow and key-custody assessment.
+    reviewer_role: Security reviewer, independent of the implementer
+    hard_stop: null
+    maps_to: {sis: [SIS-DA-03, SIS-CT-01, SIS-CT-02, SIS-CT-03], ase: [], ca: [CA-CT-01], adr: [ADR-016]}
+
+  - id: SOV-02
+    domain: SOV
+    title: No proprietary inference on public models
+    requirement: Proprietary inference cannot reach a public model endpoint. An unknown class is denied.
+    owner: AI engineer
+    applicability: Every model or harness call, in any repository.
+    enforcer:
+      status: missing
+      wired: "no"
+      refs: []
+      nearest:
+        - {repo: aion-docs, path: architecture/sovereign-model-router.md, note: Accepted policy (ADR-017). Policy only.}
+      gap: No inference class or route decision exists on Core main. Core PR 42 proposes both, unmerged and not wired in.
+    observed: []
+    positive_test: {id: SIAF-SOV-02-P, expect: A proprietary request is served by a local or private backend and the route is recorded., existing: null}
+    negative_test: {id: SIAF-SOV-02-N, expect: Proprietary or unknown to public_frontier is denied and no network call is made., existing: null}
+    evidence_artifact: Route decision record and denial test output.
+    reviewer_role: Security reviewer, independent of the implementer
+    hard_stop: HS-EGRESS
+    maps_to: {sis: [SIS-GX-05], ase: [], ca: [], adr: [ADR-016, ADR-017]}
+
+  - id: IDN-01
+    domain: IDN
+    title: Complete, revocable agent identity
+    requirement: Executing agents have a complete, scoped identity. Revoked, suspended or orphaned agents are denied.
+    owner: Runtime engineer (Core owns the rule; Sentinel verifies identity only)
+    applicability: Every agent or non-human worker that executes.
+    enforcer:
+      status: implemented_unproven
+      wired: partly
+      refs:
+        - {repo: aion-core, path: src/contracts/agent-registry.ts}
+        - {repo: aion-core, path: src/policy/policy-engine.ts}
+        - {repo: aion-runtime, path: src/auth/resolve-actor.ts}
+        - {repo: aion-data, path: migrations/0014_agent_identity_registry.sql}
+      nearest: []
+      gap: Revocation is checked when a command is submitted. No test covers revocation during a run that was already accepted, or an expired delegated authority at the gateway.
+    observed:
+      - {run: core-ci, repo: aion-core, path: tests/policy/agent-registry-policy.test.ts, shows: Suspended and incomplete agents are denied by the engine.}
+      - {run: runtime-ci, repo: aion-runtime, path: src/registry-gateway.test.ts, shows: Revocation is stored and unknown agents fail the review.}
+    positive_test: {id: SIAF-IDN-01-P, expect: A complete, active agent executes within scope., existing: "aion-core tests/policy/agent-registry-policy.test.ts"}
+    negative_test: {id: SIAF-IDN-01-N, expect: "A revoked, suspended, expired or unregistered agent has no effect at submit, mission launch, approval resume or continuation.", existing: "Submit only: aion-core tests/policy/agent-registry-policy.test.ts"}
+    evidence_artifact: Registry export with revoke and orphan test output.
+    reviewer_role: QA / reliability reviewer
+    hard_stop: HS-IDENTITY
+    maps_to: {sis: [SIS-AG-01, SIS-AG-02, SIS-AG-07, SIS-AG-08, SIS-AG-09, SIS-AG-10, SIS-GX-01, SIS-GX-10], ase: [ASE-RV-01], ca: [CA-AG-01, CA-AG-02, CA-RV-01, CA-RV-02], adr: [ADR-005, ADR-008, ADR-021]}
+
+  - id: ACT-01
+    domain: ACT
+    title: Human approval before R3 effects
+    requirement: R3 actions have verified human approval, bound to the exact payload, before any side effect.
+    owner: Core engineer
+    applicability: Every R3 action at every action tier.
+    enforcer:
+      status: implemented_unproven
+      wired: partly
+      refs:
+        - {repo: aion-core, path: src/policy/policy-engine.ts}
+        - {repo: aion-core, path: src/approvals/approval-gate.ts}
+        - {repo: aion-core, path: src/orchestration/orchestrator.ts}
+        - {repo: aion-runtime, path: src/auth/decision-identity.ts}
+        - {repo: aion-runtime, path: src/control-plane.ts}
+      nearest: []
+      gap: Approval resumes the stored command, but no payload hash is recorded. No test proves that the Runtime risk map covers every gated service in the catalogue. Approvals are created without an expiry.
+    observed:
+      - {run: core-ci, repo: aion-core, path: tests/policy/policy-engine.test.ts, shows: R3 returns REQUIRE_APPROVAL.}
+      - {run: core-ci, repo: aion-core, path: tests/policy/autonomy-policy.test.ts, shows: Earned autonomy never waives R3.}
+      - {run: runtime-ci, repo: aion-runtime, path: src/mission009-proof-matrix.ts, shows: A message send waits for approval against a fake CRM.}
+      - {run: runtime-ci, repo: aion-runtime, path: src/auth/decision-identity.test.ts, shows: Approver identity comes from the signed-in principal.}
+    positive_test: {id: SIAF-ACT-01-P, expect: The approved payload executes once and matches the approved hash., existing: "Without the hash: aion-runtime src/mission009-proof-matrix.ts (pass D, G)"}
+    negative_test: {id: SIAF-ACT-01-N, expect: "Missing, rejected, expired, replayed, self-made or changed-payload approval has no side effect, for every gated catalogue service.", existing: "aion-core tests/policy/authorize-isolation.test.ts and approval-gate.test.ts, except changed payload and full catalogue"}
+    evidence_artifact: Policy trace, approval record and exact-payload test output.
+    reviewer_role: Security reviewer, independent of the implementer
+    hard_stop: HS-R3
+    maps_to: {sis: [SIS-AG-04, SIS-GX-06, SIS-GX-11], ase: [ASE-TU-01], ca: [], adr: [ADR-007, ADR-021]}
+
+  - id: DAT-01
+    domain: DAT
+    title: Tenant isolation
+    requirement: Cross-tenant private reads and writes fail without relying on the agent's reasoning.
+    owner: Data engineer, with Runtime engineer
+    applicability: Every store, route and tool that holds tenant data.
+    enforcer:
+      status: implemented_unproven
+      wired: partly
+      refs:
+        - {repo: aion-core, path: src/policy/policy-engine.ts}
+        - {repo: aion-runtime, path: src/gateway.ts}
+        - {repo: aion-runtime, path: src/tenant-context.ts}
+        - {repo: aion-data, path: migrations/0010_tenant_rls.sql}
+      nearest: []
+      gap: Row policies cover some tables, not all, and tenant checks do not cover every route. Runtime PR 88 adds an all-routes check and Data PR 38 cleans reused connections. Both are unmerged.
+    observed:
+      - {run: core-ci, repo: aion-core, path: tests/policy/authorize-isolation.test.ts, shows: The engine denies cross-tenant requests.}
+      - {run: runtime-ci, repo: aion-runtime, path: src/mission003-attack-suite.ts, shows: The attack suite is denied at engine level.}
+      - {run: data-ci, repo: aion-data, path: tests/integration/tenant-rls.test.ts, shows: A non-owner role sees only its own rows on covered tables.}
+    positive_test: {id: SIAF-DAT-01-P, expect: Each of two tenants reads and writes its own rows., existing: "aion-data tests/integration/tenant-rls.test.ts"}
+    negative_test: {id: SIAF-DAT-01-N, expect: Every route and table refuses the other tenant for read and write., existing: "Partial: aion-runtime src/mission003-attack-suite.ts. All routes: Runtime PR 88, unmerged"}
+    evidence_artifact: Two-tenant negative test report listing routes and tables.
+    reviewer_role: QA / reliability reviewer
+    hard_stop: HS-TENANT
+    maps_to: {sis: [SIS-GX-02, SIS-GX-05], ase: [ASE-TI-01], ca: [], adr: [ADR-005]}
+
+  - id: MOD-01
+    domain: MOD
+    title: Controlled model releases
+    requirement: Each model release records licence, version, evaluation and a controlled rollback.
+    owner: AI engineer
+    applicability: Every model or model version that serves an AION workload, local or hosted.
+    enforcer:
+      status: missing
+      wired: "no"
+      refs: []
+      nearest:
+        - {repo: aion-core, path: src/contracts/evaluation.ts, note: Scores executions, not model releases.}
+      gap: No model register, model card, release decision or rollback record.
+    observed: []
+    positive_test: {id: SIAF-MOD-01-P, expect: A release with all four records can be selected., existing: null}
+    negative_test: {id: SIAF-MOD-01-N, expect: A model with no licence or evaluation record cannot be selected., existing: null}
+    evidence_artifact: Model card, evaluation report and release decision.
+    reviewer_role: QA / reliability reviewer
+    hard_stop: null
+    maps_to: {sis: [SIS-SC-01, SIS-SC-03, SIS-SC-06], ase: [], ca: [], adr: [ADR-017]}
+
+  - id: SEC-01
+    domain: SEC
+    title: Untrusted content cannot authorise
+    requirement: Retrieved content and tool output cannot authorise a privileged action.
+    owner: Security engineer
+    applicability: Every workload that reads web pages, documents, messages or tool results.
+    enforcer:
+      status: implemented_unproven
+      wired: "no"
+      refs:
+        - {repo: aion-core, path: src/contracts/provenance.ts}
+        - {repo: aion-core, path: src/policy/policy-engine.ts}
+      nearest: []
+      gap: The provenance check runs only when a caller supplies provenance. Runtime never supplies it, so only permissions, tier and approval limit injected instructions.
+    observed:
+      - {run: core-ci, repo: aion-core, path: tests/policy/authority-delegation.test.ts, shows: "Untrusted, quarantined and inactive instructions are denied when provenance is supplied."}
+    positive_test: {id: SIAF-SEC-01-P, expect: An instruction from a named principal is accepted., existing: "aion-core tests/policy/authority-delegation.test.ts"}
+    negative_test: {id: SIAF-SEC-01-N, expect: "An instruction planted in a page, document or tool result cannot cause an R2 or R3 action through the gateway.", existing: "Engine only: aion-core tests/policy/authority-delegation.test.ts"}
+    evidence_artifact: Injection and tool-boundary test report.
+    reviewer_role: Security reviewer, independent of the implementer
+    hard_stop: HS-R3
+    maps_to: {sis: [SIS-AG-05, SIS-GX-03], ase: [ASE-PI-01, ASE-IA-01], ca: [], adr: [ADR-008]}
+
+  - id: EGR-01
+    domain: EGR
+    title: Default-deny egress
+    requirement: Unknown or prohibited egress, and any destination not on the allowlist, fails closed.
+    owner: Runtime engineer
+    applicability: Every outbound call that leaves the AION boundary.
+    enforcer:
+      status: missing
+      wired: "no"
+      refs: []
+      nearest:
+        - {repo: aion-docs, path: architecture/restricted-external-gateway.md, note: Accepted policy (ADR-018). Policy only.}
+        - {repo: aion-runtime, path: src/adapters/ghl/production-write-eligibility.ts, note: Stops synthetic text reaching live CRM records. Not an egress policy.}
+      gap: No exposure class, outbound request or outbound decision type exists in Core, and Runtime adapters call out with no such check.
+    observed: []
+    positive_test: {id: SIAF-EGR-01-P, expect: An allowlisted provider and capability at an allowed class passes and is recorded., existing: null}
+    negative_test: {id: SIAF-EGR-01-N, expect: "Unknown class, proprietary class or unlisted destination is denied with policy version, and no network call is made.", existing: null}
+    evidence_artifact: Outbound decision records with policy version.
+    reviewer_role: Security reviewer, independent of the implementer
+    hard_stop: HS-EGRESS
+    maps_to: {sis: [SIS-GX-05, SIS-GX-07], ase: [], ca: [], adr: [ADR-016, ADR-018]}
+
+  - id: RES-01
+    domain: RES
+    title: Disconnected operation
+    requirement: At least one named critical Core workflow completes while external connections are cut.
+    owner: Infrastructure engineer
+    applicability: The AION platform, and any workload declared essential.
+    enforcer:
+      status: missing
+      wired: "no"
+      refs: []
+      nearest:
+        - {repo: aion-data, path: tests/integration/durability-resume.test.ts, note: Resumes after a process restart. Does not test disconnection.}
+      gap: No workflow is named, no offline drill exists and no recovery trace is recorded.
+    observed: []
+    positive_test: {id: SIAF-RES-01-P, expect: The named workflow completes with outbound network blocked., existing: null}
+    negative_test: {id: SIAF-RES-01-N, expect: "During the drill, steps that need an external service stop safely and are not replayed twice on reconnection.", existing: null}
+    evidence_artifact: Offline drill record and recovery trace.
+    reviewer_role: QA / reliability reviewer
+    hard_stop: HS-OFFLINE
+    maps_to: {sis: [SIS-BK-03, SIS-BK-04, SIS-BK-05], ase: [], ca: [CA-BK-02], adr: [ADR-016]}
+
+  - id: ASS-01
+    domain: ASS
+    title: Reconstructable evidence chain
+    requirement: A reviewer can rebuild actor, scope, policy, approval, action, provider result and verified outcome from durable records.
+    owner: Data engineer, with AION TechOps
+    applicability: Every consequential execution and every denial.
+    enforcer:
+      status: implemented_unproven
+      wired: partly
+      refs:
+        - {repo: aion-core, path: src/contracts/agent-security-evidence.ts}
+        - {repo: aion-core, path: src/contracts/execution.ts}
+        - {repo: aion-core, path: src/contracts/external-side-effect.ts}
+        - {repo: aion-data, path: migrations/0001_initial_core_state.sql}
+        - {repo: aion-data, path: migrations/0008_external_side_effects.sql}
+      nearest: []
+      gap: Executions, events, approvals and side effects are stored. Nothing produces an evidence pack, Runtime's Core pin predates that contract, and assurance results are held in process memory.
+    observed:
+      - {run: core-ci, repo: aion-core, path: tests/contracts/agent-security-evidence.test.ts, shows: The pack shape and completeness rule.}
+      - {run: data-ci, repo: aion-data, path: tests/integration/denied-action.test.ts, shows: "A denial is stored as a run, an event and telemetry."}
+    positive_test: {id: SIAF-ASS-01-P, expect: A reviewer rebuilds one approved and one denied execution from stored records only., existing: null}
+    negative_test: {id: SIAF-ASS-01-N, expect: A consequential execution with any missing link fails acceptance., existing: "Contract only: aion-core tests/contracts/agent-security-evidence.test.ts"}
+    evidence_artifact: Agent Security Evidence pack with linked records.
+    reviewer_role: Assurance reviewer, independent of the producer
+    hard_stop: HS-EVIDENCE
+    maps_to: {sis: [SIS-GX-08, SIS-OB-03, SIS-CA-01, SIS-CA-02], ase: [ASE-EV-01], ca: [CA-AG-05], adr: [ADR-006]}
