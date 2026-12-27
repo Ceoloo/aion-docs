@@ -162,7 +162,9 @@ a satellite.
 4. It can release at the Workspace's and Runtime's pace.
 5. The Decision Owner approved it as built-in, by name, in this ADR.
 
-Approved built-in apps: **Music Label** (CEO LOO, 2026-12-26).
+Approved built-in apps: **Music Label** (CEO LOO, 2026-12-26); **CRM**, **Calendars** and
+**Conversations** (CEO LOO, 2026-12-27, see [ADR-026](ADR-026-aion-owned-crm-records.md);
+public booking pages not included).
 
 **Rules for a built-in app's records**
 

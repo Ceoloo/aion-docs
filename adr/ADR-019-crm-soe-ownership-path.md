@@ -1,6 +1,6 @@
 # ADR-019: CRM System-of-Engagement Ownership Path
 
-- **Status:** Accepted
+- **Status:** Superseded in part by [ADR-026](ADR-026-aion-owned-crm-records.md) (decisions 1, 4 and 6); the rest is Accepted
 - **Date:** 2026-10-20
 - **Accepted:** 2026-10-20
 - **Decision Owners:** CEO LOO (accountable); Integrations + Architect (review)
