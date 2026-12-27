@@ -63,7 +63,10 @@ Events describe **completed facts** in past tense. Commands and intentions must
   [Product Module Contract](product-module-contract.md) owns its own product
   entities (e.g. Creative OS media, edit plans, renders) in the module store;
   AION Data still owns governance records (missions, approvals, side effects,
-  outcomes). Do not duplicate either side.
+  outcomes). Do not duplicate either side. **Second exception (accepted
+  2026-12-26):** a named **built-in app**, such as Music Label, keeps its product
+  records in `aion-data`, apart from governance records. See
+  [ADR-015](../adr/ADR-015-workspace-product-module-contract.md#amendment-2026-12-26-built-in-apps).
 
 ## What aion-data owns
 

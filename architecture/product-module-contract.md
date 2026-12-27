@@ -2,11 +2,17 @@
 
 How a product module plugs into the AION Workspace and Runtime. Decided by
 [ADR-015](../adr/ADR-015-workspace-product-module-contract.md) (Proposed).
-Creative OS is the first module; every later module (Wealth OS, Music Label
-OS, and others) follows the same contract.
+Creative OS is the first module; every later satellite module (Wealth OS and
+others) follows the same contract.
 
 "MUST" items are required before a module may be marked `connected` in the
 Workspace app registry.
+
+> **Built-in apps (accepted 2026-12-26):** a small product approved by name keeps
+> its screens in the Workspace and its records in `aion-data`. Music Label is the
+> first. See
+> [ADR-015, built-in apps](../adr/ADR-015-workspace-product-module-contract.md#amendment-2026-12-26-built-in-apps).
+> This contract covers satellite modules only.
 
 ## Parties
 
@@ -170,6 +176,7 @@ an evidence row, but do not alone unlock `connected`.
 - One authority: Runtime decides; modules execute.
 - One inbox: approvals are decided in the Workspace.
 - No product tables in AION Data; no governance truth in module stores.
+  (Named built-in apps are the exception; see above.)
 - No identity or tenant from the browser; SSO claims come from Runtime-authenticated authority.
 - Idempotency keys cross the adapter; modules de-duplicate.
 - `planned` until every advertised gated service is proven.

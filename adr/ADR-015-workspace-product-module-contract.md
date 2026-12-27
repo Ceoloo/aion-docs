@@ -1,7 +1,7 @@
 # ADR-015: Workspace Product Module Contract; Creative OS as the First Module
 
-- **Status:** Proposed
-- **Date:** 2026-10-15
+- **Status:** Proposed, except the [built-in apps amendment](#amendment-2026-12-26-built-in-apps), which is Accepted
+- **Date:** 2026-10-15; built-in apps amendment accepted 2026-12-26
 - **Decision Owners:** CEO LOO (accountable); Architect (review)
 - **Related:** [ADR-002](ADR-002-runtime-host-ownership.md),
   [ADR-004](ADR-004-aion-desks-repo-ownership.md),
@@ -120,6 +120,103 @@ The required capabilities for the SSO assertion, adapter status reporting and
 module data store are stated in the contract. **No platform-wide vendor is
 selected here** (capability-over-vendor rule). Creative OS's use of Supabase is
 a product-internal choice inside its boundary, not a platform standard.
+
+## Amendment (2026-12-26): built-in apps
+
+**Status: Accepted by CEO LOO on 2026-12-26**, with Music Label as the first
+approved built-in app. It changes this ADR for named built-in apps only. The rest of
+this ADR stays Proposed and still describes satellites. Music Label is no longer a
+candidate satellite, wherever this ADR or the contract lists it as one.
+
+### Why
+
+This ADR lists Music Label OS as a later satellite module, and rejects both
+rebuilding product screens in the Workspace (Alternative B) and keeping product
+entities in AION Data (Alternative D). Music Label has since been built the other
+way: as a Workspace screen, with its record tables merged into `aion-data`
+(migration `0025`). The rule and the code disagree, and the next product needs to
+know which to follow.
+
+The reasons for rejecting B and D were about products like Creative OS: a media
+worker, large files, its own stack and release pace. Music Label has none of
+those. A separate service, store, sign-in handoff and Runtime adapter would be
+more to run and secure than the product itself.
+
+### Decision
+
+There are two kinds of product, and one test to tell them apart.
+
+| | **Built-in app** | **Satellite module** |
+|---|---|---|
+| Screens | In the Workspace | Its own web app |
+| Product records | `aion-data` | The module's own store |
+| Reached through | Runtime routes for that app | A Runtime module adapter |
+| First example | Music Label | Creative OS |
+
+**A product may be a built-in app only if all of these are true.** Otherwise it is
+a satellite.
+
+1. Its records are small and structured. No media, file storage or large documents.
+2. It needs no worker, queue or stack of its own.
+3. It has no customers or sign-in outside the Workspace.
+4. It can release at the Workspace's and Runtime's pace.
+5. The Decision Owner approved it as built-in, by name, in this ADR.
+
+Approved built-in apps: **Music Label** (CEO LOO, 2026-12-26).
+
+**Rules for a built-in app's records**
+
+- Every table is tenant-scoped, and PostgreSQL enforces who may read and change it.
+  Contract and money records need a separate permission.
+- The tables carry the app's own prefix, and only that app's Runtime routes write
+  them. Core stays free of product logic.
+- They are product records, not governance records. Missions, executions,
+  approvals, side effects and outcomes keep their existing tables and meaning.
+- Editing the app's own records is an authenticated Runtime write with a revision
+  history. It is not an execution and doesn't claim to be. Anything with an effect
+  outside those records (distributing, signing, paying, sending, publishing) is a
+  governed action: a Service Catalog entry, policy, and approval where required.
+
+**Links between products**
+
+- One owner per record. Another product stores a reference: owning app, record kind
+  and ID. It does not copy the record.
+- A reference grants nothing. Opening it is a new read that the owner checks, so a
+  person without access sees that it exists only where the owner allows that.
+- A name kept beside a reference is a label for people, never the source of truth.
+- A missing or removed record is shown as missing, not replaced or guessed.
+- Music Label release records and Creative OS artwork therefore stay with their
+  owners and point at each other.
+
+**Moving from one kind to the other** needs its own decision here. Growing past any
+of the five tests is the signal to raise it, not permission to move.
+
+### What this does not decide
+
+- Shared projects or assets. No such table is approved, in `aion-data` or elsewhere.
+- Moving Creative OS or any other product. It stays a satellite.
+- Turning anything on. Music Label records stay off in Runtime until enabled.
+
+### Alternatives considered
+
+- **Make Music Label a satellite, as first written.** Clean against this ADR, but
+  needs a new service, store, SSO handoff and adapter, and moving the merged tables.
+  Rejected for Music Label while it passes the five tests.
+- **Put every product's records in `aion-data`.** Rejected: brings back the problem
+  Alternative D describes, for media-heavy products above all.
+- **Leave it undecided.** Rejected: each new app would settle it by accident.
+
+### Consequences
+
+- **Good:** small products ship without a second stack, sign-in or backup plan, and
+  the ownership rule matches what is built.
+- **Bad:** `aion-data` is no longer free of product tables. Its migrations and
+  Runtime's releases now carry product changes, so a product mistake can delay a
+  platform release.
+- **Bad:** backups of `aion-data` now hold contract and royalty records for any
+  tenant using Music Label, and need handling to match.
+- **Risk:** "built-in" becomes the easy default. The five tests and the named list
+  are the guard.
 
 ## Alternatives Considered
 
