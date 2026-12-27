@@ -118,8 +118,8 @@ not stored permanently yet, and alerts have not been set up for clients.
 | **Next step** | A repeat audit once a year, or a specialist tester if you need one |
 | **Extra approvals** | We recommend. You approve every change. |
 
-This page is the short version. Details, including what is not yet decided, are
-in [Security Operations Lite](techops-security-operations-lite.md).
+More: [how the service would run](continuous-assurance-managed-service.md) and a
+[made-up example report](examples/continuous-assurance-monthly-report-synthetic.md).
 
 ## 5. Vertical add-ons
 

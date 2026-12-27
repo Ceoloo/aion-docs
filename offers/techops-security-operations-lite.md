@@ -86,6 +86,10 @@ and [continuous-assurance-monthly-report-template.md](continuous-assurance-month
 | Customer communication | Named owner on every open incident |
 
 Exact contractual SLAs are commercial — this table is the operating default.
+It is an **assumption**, counted only in agreed cover hours, until the
+[managed service page](continuous-assurance-managed-service.md#4-cover-and-sla-assumptions)
+(AIO-58) decisions are made. That page also starts the service with no automatic
+fixes. The service is not ready to sell.
 
 ## Pricing posture
 

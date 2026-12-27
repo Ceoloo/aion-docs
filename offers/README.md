@@ -67,7 +67,9 @@ infrastructure layer that makes autonomous digital labor operable for SMBs.
 | [techops-security-agent-readiness-audit.md](techops-security-agent-readiness-audit.md) | Front-door audit scorecard + readiness bands |
 | [techops-governance-security-infrastructure-audit-v2.md](techops-governance-security-infrastructure-audit-v2.md) | **AIO-48** Audit v2 pack (scorecard add-ons, exec/appendix/roadmap/offer map) |
 | [aion-customer-zero-security-baseline-2026-10-06.md](aion-customer-zero-security-baseline-2026-10-06.md) | **AIO-46** AION-as-customer-zero scored baseline |
-| [continuous-assurance-monthly-report-template.md](continuous-assurance-monthly-report-template.md) | **AIO-47** monthly client-facing assurance report |
+| [continuous-assurance-monthly-report-template.md](continuous-assurance-monthly-report-template.md) | **AIO-47** monthly client-facing assurance report (fields extended by AIO-58) |
+| [continuous-assurance-managed-service.md](continuous-assurance-managed-service.md) | **AIO-58** How the monthly service runs: signals, response limits, assumptions, retention, restore rehearsals, report schema. Not ready to sell |
+| [examples/continuous-assurance-monthly-report-synthetic.md](examples/continuous-assurance-monthly-report-synthetic.md) | **AIO-58** Worked example report for an invented company (synthetic) |
 | [techops-ai-era-identity-protection.md](techops-ai-era-identity-protection.md) | Foundation SKU — Human + Machine Identity hardening |
 | [techops-authentication-path-verification.md](techops-authentication-path-verification.md) | **2026-11-09** MFA/VPN authentication-path verification procedure |
 | [techops-business-action-risk-audit-module.md](techops-business-action-risk-audit-module.md) | **2026-11-09** Reusable business-action risk → mode audit module |
