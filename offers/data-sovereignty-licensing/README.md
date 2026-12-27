@@ -9,6 +9,7 @@ use them.
 | Step | Document | Linear |
 |---|---|---|
 | 1. Research companies | [Permitted-source playbook](permitted-source-playbook.md) | AIO-93 |
+| 2. Score and review | [Qualification scoring rubric](qualification-scoring-rubric.md) | AIO-95 |
 
 ## Ground rules
 
