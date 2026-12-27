@@ -116,7 +116,8 @@ Afterwards:
 Not part of the audit. It needs all of these:
 
 - [ ] G1–G8 passed for the class and recipient
-- [ ] Signed consent from the client's authorised person
+- [ ] Signed consent from the client's authorised person, on the
+  [referral consent form](referral-consent-and-conflict-check.md#5-consent-form-lawyer)
 - [ ] An approved buyer channel, with its terms re-checked that day (none approved: AIO-90)
 
 If anything is missing, the engagement ends at step 6.

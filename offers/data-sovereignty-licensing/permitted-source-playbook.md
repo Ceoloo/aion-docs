@@ -134,7 +134,8 @@ records, or has asked not to be contacted.
 4. Score it with the [rubric](qualification-scoring-rubric.md).
 5. Pass it to a human reviewer. **No contact before that review.**
 
-Outreach has its own rules (AIO-96).
+Outreach has its own rules: see the [email templates](outreach-email-templates.md)
+and [suppression process](suppression-process.md) (AIO-96).
 
 ### Record template
 
