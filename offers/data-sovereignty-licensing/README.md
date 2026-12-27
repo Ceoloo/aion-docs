@@ -10,7 +10,11 @@ use them.
 |---|---|---|
 | 1. Research companies | [Permitted-source playbook](permitted-source-playbook.md) | AIO-93 |
 | 2. Score and review | [Qualification scoring rubric](qualification-scoring-rubric.md) | AIO-95 |
-| 3. Record data assets | [Data Asset Registry prototype](data-asset-registry/README.md) | AIO-97 |
+| 3. Propose the audit | [Proposal and pricing template](audit-proposal-template.md) | AIO-98 |
+| 4. Deliver it | [Audit delivery SOP](audit-delivery-sop.md) | AIO-98 |
+| 5. Record data assets | [Data Asset Registry prototype](data-asset-registry/README.md) | AIO-97 |
+| 6. Check the gates | [G1–G8 gate checklist](licensing-gate-checklist.md) | AIO-98 |
+| 7. Report | [Audit report template](audit-report-template.md) | AIO-98 |
 
 ## Ground rules
 
@@ -26,4 +30,5 @@ use them.
 | Legal screening rules | AIO-91 |
 | Offer and prices | AIO-92 |
 | Who must sign a rights decision and a release; whether one person may do both | AIO-91, AIO-100 |
+| Whether and how to tell clients about any buyer fee (proposal §5) | AIO-90, AIO-91 |
 | Whether the registry becomes an `aion-data` schema | New decision |
