@@ -14,6 +14,8 @@ It defines architecture and contracts — not implementation.
 | [application-fabric/RFC-001-aion-application-fabric.md](application-fabric/RFC-001-aion-application-fabric.md) | **ADR-026 / RFC-001** — governed application interoperability, adapter contracts and AAF-M001 acceptance. |
 | [application-fabric/AAF-177-repository-contract-inventory.md](application-fabric/AAF-177-repository-contract-inventory.md) | **AIO-177** — source-backed Core/Data/Runtime contract inventory, reuse map, gaps and implementation constraints. |
 | [application-fabric/AAF-177-canonical-contract-crosswalk.md](application-fabric/AAF-177-canonical-contract-crosswalk.md) | **AIO-177** — field-level RFC-001 mapping, AIO-169/170 authorization reconciliation, minimal connection/manifest and artifact ownership decisions. |
+| [application-fabric/AAF-security-owner-reconciliation-AIO-169-AIO-170.md](application-fabric/AAF-security-owner-reconciliation-AIO-169-AIO-170.md) | **AIO-169 / AIO-170 integration** — security-owner questions, claim/grant boundaries and Runtime composition; owner acceptance pending. |
+| [application-fabric/AAF-M001-internal-draft-artifact-persistence-design.md](application-fabric/AAF-M001-internal-draft-artifact-persistence-design.md) | **AIO-183** — Data review proposal for tenant-scoped immutable draft artifacts and human-review lifecycle. |
 | [system-overview.md](system-overview.md) | What AION is and is not; the layered model. |
 | [execution-platform-v1.md](execution-platform-v1.md) | **Build contract:** Execution Plane, Grok→repos map, catalog, autonomy, 30-day backlog. |
 | [system-context.md](system-context.md) | AION's boundary — external actors and systems. |
