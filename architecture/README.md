@@ -12,6 +12,7 @@ It defines architecture and contracts — not implementation.
 | [sovereign-model-router.md](sovereign-model-router.md) | **ADR-017** — inference classes + local-first routing; no silent frontier fallback. |
 | [restricted-external-gateway.md](restricted-external-gateway.md) | **ADR-018** — default-deny outbound IP policy on Runtime Execution Gateway. |
 | [application-fabric/RFC-001-aion-application-fabric.md](application-fabric/RFC-001-aion-application-fabric.md) | **ADR-026 / RFC-001** — governed application interoperability, adapter contracts and AAF-M001 acceptance. |
+| [application-fabric/AAF-177-repository-contract-inventory.md](application-fabric/AAF-177-repository-contract-inventory.md) | **AIO-177** — source-backed Core/Data/Runtime contract inventory, reuse map, gaps and implementation constraints. |
 | [system-overview.md](system-overview.md) | What AION is and is not; the layered model. |
 | [execution-platform-v1.md](execution-platform-v1.md) | **Build contract:** Execution Plane, Grok→repos map, catalog, autonomy, 30-day backlog. |
 | [system-context.md](system-context.md) | AION's boundary — external actors and systems. |
