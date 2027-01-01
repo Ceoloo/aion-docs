@@ -25,8 +25,22 @@ is as harmful as no ADRs. See
 ## The standard
 
 Every ADR follows the structure in
-[ADR-000-template.md](ADR-000-template.md): context, decision, alternatives,
-consequences, implementation notes and follow-up decisions.
+[ADR-000-template.md](ADR-000-template.md):
+
+```
+# ADR-XXX: Title
+Status:
+Date:
+Decision Owners:
+## Context
+## Decision
+## Alternatives Considered
+## Consequences
+### Positive
+### Negative
+## Implementation Notes
+## Follow-up Decisions
+```
 
 ## Status values
 
@@ -41,7 +55,12 @@ not edited away.
 ## The capability-over-vendor rule
 
 When a technology is not yet chosen, **do not lock a vendor in an ADR
-prematurely.** Record the required capability and defer the vendor choice.
+prematurely.** Record the required capability and defer:
+
+> Bad: *"AION must use Kafka."*
+> Better: *"AION requires durable asynchronous event delivery once
+> throughput/reliability requirements justify a broker. The implementation will
+> be selected through an ADR."*
 
 ## Index
 
