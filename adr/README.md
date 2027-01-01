@@ -25,22 +25,8 @@ is as harmful as no ADRs. See
 ## The standard
 
 Every ADR follows the structure in
-[ADR-000-template.md](ADR-000-template.md):
-
-```
-# ADR-XXX: Title
-Status:
-Date:
-Decision Owners:
-## Context
-## Decision
-## Alternatives Considered
-## Consequences
-### Positive
-### Negative
-## Implementation Notes
-## Follow-up Decisions
-```
+[ADR-000-template.md](ADR-000-template.md): context, decision, alternatives,
+consequences, implementation notes and follow-up decisions.
 
 ## Status values
 
@@ -55,12 +41,7 @@ not edited away.
 ## The capability-over-vendor rule
 
 When a technology is not yet chosen, **do not lock a vendor in an ADR
-prematurely.** Record the required capability and defer:
-
-> Bad: *"AION must use Kafka."*
-> Better: *"AION requires durable asynchronous event delivery once
-> throughput/reliability requirements justify a broker. The implementation will
-> be selected through an ADR."*
+prematurely.** Record the required capability and defer the vendor choice.
 
 ## Index
 
@@ -92,4 +73,4 @@ prematurely.** Record the required capability and defer:
 | [ADR-023](ADR-023-one-off-solo-staging-cost-target.md) | One-off isolated synthetic staging cost-target exception | Accepted (design only; no paid creation or run authorization) |
 | [ADR-024](ADR-024-platform-capability-interoperability.md) | Platform-wide Capability Interoperability and Replaceability | Accepted (architecture principle only; no activation or release authorization) |
 | [ADR-025](ADR-025-persistent-cloud-foundation.md) | Persistent Cloud Foundation and Infrastructure Lifecycle Governance | Accepted (governance framework only; no operational activation, spend or provisioning) |
-
+| [ADR-026](ADR-026-aion-application-fabric.md) | AION Application Fabric — Governed Application Interoperability | Accepted (architecture direction only; no implementation or release authorization) |
