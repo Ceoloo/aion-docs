@@ -70,7 +70,7 @@ prematurely.** Record the required capability and defer the vendor choice.
 | [ADR-020](ADR-020-aion-security-repo-ownership.md) | `aion-security` Repository Ownership | Accepted |
 | [ADR-021](ADR-021-sovereign-agent-platform-boundaries.md) | Sovereign Agent Platform — Bounded Execution Components | Accepted (ownership / boundaries only) |
 | [ADR-022](ADR-022-solo-founder-governance.md) | Solo Founder Governance — isolated synthetic staging only | Accepted (policy only; no run authorization) |
-| [ADR-023](ADR-023-one-off-solo-staging-cost-target.md) | One-off isolated solo staging cost-target exception | Accepted (design only; no paid creation or run authorization) |
+| [ADR-023](ADR-023-one-off-solo-staging-cost-target.md) | One-off isolated synthetic staging cost-target exception | Accepted (design only; no paid creation or run authorization) |
 | [ADR-024](ADR-024-platform-capability-interoperability.md) | Platform-wide Capability Interoperability and Replaceability | Accepted (architecture principle only; no activation or release authorization) |
 | [ADR-025](ADR-025-persistent-cloud-foundation.md) | Persistent Cloud Foundation and Infrastructure Lifecycle Governance | Accepted (governance framework only; no operational activation, spend or provisioning) |
 | [ADR-026](ADR-026-aion-application-fabric.md) | AION Application Fabric — Governed Application Interoperability | Accepted (architecture direction only; no implementation or release authorization) |
